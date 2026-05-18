@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DocLink - Welcome</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-high": "#e9e7eb",
+                    "secondary-fixed": "#81f8c9",
+                    "surface": "#faf9fc",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed-dim": "#f6ba88",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "background": "#faf9fc",
+                    "surface-dim": "#dad9dd",
+                    "surface-bright": "#faf9fc",
+                    "on-secondary-container": "#007152",
+                    "surface-container-low": "#f4f3f7",
+                    "error": "#ba1a1a",
+                    "on-background": "#1a1c1e",
+                    "primary-fixed": "#d5e3ff",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed": "#002115",
+                    "primary-container": "#0f2d52",
+                    "inverse-primary": "#adc8f5",
+                    "inverse-surface": "#2f3033",
+                    "outline-variant": "#c4c6cf",
+                    "on-secondary-fixed-variant": "#00513a",
+                    "secondary-fixed-dim": "#64dcae",
+                    "secondary-container": "#7ef5c6",
+                    "on-tertiary-fixed-variant": "#663d16",
+                    "surface-variant": "#e3e2e6",
+                    "on-tertiary-container": "#bf895b",
+                    "primary": "#001835",
+                    "secondary": "#006c4e",
+                    "on-secondary": "#ffffff",
+                    "inverse-on-surface": "#f1f0f4",
+                    "surface-container-highest": "#e3e2e6",
+                    "on-primary-fixed-variant": "#2d476e",
+                    "on-primary-fixed": "#001b3b",
+                    "on-surface": "#1a1c1e",
+                    "outline": "#74777f",
+                    "on-tertiary-fixed": "#2e1500",
+                    "tertiary": "#291300",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed": "#ffdcc1",
+                    "primary-fixed-dim": "#adc8f5",
+                    "on-primary-container": "#7b95c0",
+                    "surface-tint": "#455f87",
+                    "tertiary-container": "#472400",
+                    "surface-container": "#efedf1",
+                    "on-surface-variant": "#43474e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "16px",
+                    "gutter": "20px",
+                    "md": "24px",
+                    "margin-mobile": "20px",
+                    "xs": "8px",
+                    "xl": "64px",
+                    "lg": "40px",
+                    "margin-desktop": "120px",
+                    "unit": "4px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Manrope"],
+                    "headline-md": ["Manrope"],
+                    "headline-sm": ["Manrope"],
+                    "display-lg": ["Manrope"],
+                    "body-md": ["Manrope"],
+                    "label-md": ["Manrope"],
+                    "body-lg": ["Manrope"]
+            },
+            "fontSize": {
+                    "label-sm": ["11px", {"lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                    "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-md": ["15px", {"lineHeight": "22px", "fontWeight": "400"}],
+                    "label-md": ["13px", {"lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "body-lg": ["17px", {"lineHeight": "26px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #F8F7F4;
+            font-family: 'Manrope', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .card-shadow {
+            shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="flex flex-col min-h-screen pb-24">
+<!-- TopAppBar -->
+<nav class="bg-[#F8F7F4] text-[#0F2D52] flex justify-between items-center w-full px-5 py-4 fixed top-0 z-50">
+<div class="flex items-center gap-3">
+<button class="active:scale-95 duration-200 hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-2xl">menu</span>
+</button>
+<h1 class="font-['Manrope'] font-semibold text-lg">Good morning, Ahmed</h1>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border border-white shadow-sm">
+<img alt="User profile photo" class="w-full h-full object-cover" data-alt="portrait of a young man with a friendly expression and short dark hair in professional lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXSU_247ZWIrAa_Uc43aHUKmvB-W0QrOUFWMiYThSC0V-GC4NUAo931y8GiZBGE9fFUUeReoWEYrBbvf-NqrrjeK3dE9U64pHr6xPmaF_NBc54XbKbd-W5ToGnaRo0vaPwHbKqG8E56T5lLJAdhEnHh4iY8kX0SX3aUINdpso05XY239PKBfRmDNEqmN3iMWNqdfMsQ1FP8Ll1kFldBQQ4u0155a_P-vIcXX5Ze2-K2wNW5Uq-6iub9NLoDIwoCbEitdZjTHPE4jE"/>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="mt-20 px-gutter flex flex-col gap-lg">
+<!-- Welcome Card (Hero Section) -->
+<section class="mt-4">
+<div class="bg-white rounded-[20px] p-md shadow-[0_2px_12px_rgba(0,0,0,0.06)] relative overflow-hidden">
+<div class="absolute -top-10 -right-10 w-40 h-40 bg-secondary-container opacity-20 rounded-full blur-3xl"></div>
+<div class="relative z-10">
+<div class="w-12 h-12 bg-secondary-container/30 rounded-xl flex items-center justify-center mb-sm">
+<span class="material-symbols-outlined text-on-secondary-container" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+</div>
+<h2 class="font-headline-md text-primary mb-xs">Welcome to DocLink</h2>
+<p class="font-body-md text-on-surface-variant mb-md max-w-[240px]">You don't have any appointments scheduled yet. Let's get your health journey started.</p>
+<button class="w-full bg-[#0F2D52] text-white font-label-md py-4 rounded-xl active:scale-95 transition-all duration-200 shadow-sm">
+                        Book Your First Appointment
+                    </button>
+</div>
+</div>
+</section>
+<!-- Quick Actions Grid -->
+<section>
+<div class="flex justify-between items-end mb-sm">
+<h3 class="font-headline-sm text-primary">Quick Actions</h3>
+<span class="font-label-sm text-slate-400">0 records synced</span>
+</div>
+<div class="grid grid-cols-2 gap-sm">
+<div class="bg-white p-sm rounded-[20px] shadow-[0_2px_12px_rgba(0,0,0,0.06)] flex flex-col gap-2 hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">calendar_add_on</span>
+<span class="font-label-md text-primary">Book Visit</span>
+</div>
+<div class="bg-white p-sm rounded-[20px] shadow-[0_2px_12px_rgba(0,0,0,0.06)] flex flex-col gap-2 opacity-60 grayscale-[0.5]">
+<span class="material-symbols-outlined text-secondary">folder_shared</span>
+<span class="font-label-md text-primary">My Records</span>
+</div>
+<div class="bg-white p-sm rounded-[20px] shadow-[0_2px_12px_rgba(0,0,0,0.06)] flex flex-col gap-2 opacity-60 grayscale-[0.5]">
+<span class="material-symbols-outlined text-secondary">prescriptions</span>
+<span class="font-label-md text-primary">Prescriptions</span>
+</div>
+<div class="bg-white p-sm rounded-[20px] shadow-[0_2px_12px_rgba(0,0,0,0.06)] flex flex-col gap-2 opacity-60 grayscale-[0.5]">
+<span class="material-symbols-outlined text-secondary">lab_research</span>
+<span class="font-label-md text-primary">Lab Results</span>
+</div>
+</div>
+</section>
+<!-- Getting Started Section -->
+<section>
+<h3 class="font-headline-sm text-primary mb-sm">Getting Started</h3>
+<div class="space-y-sm">
+<!-- Step 1 -->
+<div class="bg-white p-md rounded-[20px] shadow-[0_2px_12px_rgba(0,0,0,0.06)] flex gap-md items-center">
+<div class="w-10 h-10 flex-shrink-0 bg-primary-container text-white rounded-full flex items-center justify-center font-bold">1</div>
+<div class="flex-grow">
+<p class="font-label-md text-primary">Connect with your doctor</p>
+<p class="font-label-sm text-on-surface-variant font-normal">Search for your primary care provider</p>
+</div>
+<span class="material-symbols-outlined text-slate-300">chevron_right</span>
+</div>
+<!-- Step 2 -->
+<div class="bg-white/50 p-md rounded-[20px] border border-dashed border-[#E5E4E0] flex gap-md items-center grayscale-[0.8]">
+<div class="w-10 h-10 flex-shrink-0 bg-slate-200 text-slate-500 rounded-full flex items-center justify-center font-bold">2</div>
+<div class="flex-grow">
+<p class="font-label-md text-slate-500">View your medical history</p>
+<p class="font-label-sm text-slate-400 font-normal">Sync data from hospitals</p>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="bg-white/50 p-md rounded-[20px] border border-dashed border-[#E5E4E0] flex gap-md items-center grayscale-[0.8]">
+<div class="w-10 h-10 flex-shrink-0 bg-slate-200 text-slate-500 rounded-full flex items-center justify-center font-bold">3</div>
+<div class="flex-grow">
+<p class="font-label-md text-slate-500">Set up health reminders</p>
+<p class="font-label-sm text-slate-400 font-normal">Never miss a medication or checkup</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Empty Care Team -->
+<section class="mb-8">
+<h3 class="font-headline-sm text-primary mb-sm">Your Care Team</h3>
+<div class="bg-[#F1F0EC] border-2 border-dashed border-[#E5E4E0] rounded-[20px] p-xl flex flex-col items-center text-center">
+<div class="w-16 h-16 bg-white rounded-full flex items-center justify-center mb-md shadow-sm">
+<span class="material-symbols-outlined text-secondary text-3xl">group_add</span>
+</div>
+<p class="font-label-md text-primary mb-xs">No doctors added</p>
+<p class="font-body-md text-on-surface-variant mb-lg">Add your providers to manage appointments and messaging in one place.</p>
+<div class="flex flex-col w-full gap-sm">
+<button class="bg-[#0D9E75] text-white font-label-md py-4 rounded-xl active:scale-95 transition-all">
+                        Add your first doctor
+                    </button>
+<button class="flex items-center justify-center gap-2 text-secondary font-label-md py-2 transition-opacity hover:opacity-75">
+<span class="material-symbols-outlined text-sm">qr_code_scanner</span>
+                        Scan QR Code
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-6 pb-6 pt-3 bg-white shadow-[0_-2px_12px_rgba(0,0,0,0.06)] rounded-t-[20px] border-t border-[#E5E4E0]">
+<a class="flex flex-col items-center justify-center text-[#0F2D52] font-bold hover:text-[#0D9E75] transition-colors active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-['Manrope'] text-[12px] font-medium mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 hover:text-[#0D9E75] transition-colors active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-['Manrope'] text-[12px] font-medium mt-1">Appointments</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 hover:text-[#0D9E75] transition-colors active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">chat</span>
+<span class="font-['Manrope'] text-[12px] font-medium mt-1">Chat</span>
+</a>
+</nav>
+</body></html>

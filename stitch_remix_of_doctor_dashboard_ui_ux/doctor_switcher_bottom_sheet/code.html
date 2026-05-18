@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed-variant": "#00513a",
+            "inverse-primary": "#adc8f5",
+            "tertiary": "#291300",
+            "primary-container": "#0f2d52",
+            "inverse-surface": "#2f3033",
+            "secondary-container": "#7ef5c6",
+            "tertiary-fixed": "#ffdcc1",
+            "on-primary-fixed": "#001b3b",
+            "on-secondary-container": "#007152",
+            "on-background": "#1a1c1e",
+            "outline-variant": "#c4c6cf",
+            "background": "#faf9fc",
+            "on-primary-container": "#7b95c0",
+            "on-error-container": "#93000a",
+            "surface-container": "#efedf1",
+            "on-tertiary-fixed": "#2e1500",
+            "surface-container-low": "#f4f3f7",
+            "tertiary-fixed-dim": "#f6ba88",
+            "on-error": "#ffffff",
+            "secondary-fixed": "#81f8c9",
+            "on-surface-variant": "#43474e",
+            "tertiary-container": "#472400",
+            "on-primary-fixed-variant": "#2d476e",
+            "surface-container-lowest": "#ffffff",
+            "inverse-on-surface": "#f1f0f4",
+            "surface-container-highest": "#e3e2e6",
+            "surface": "#faf9fc",
+            "surface-variant": "#e3e2e6",
+            "primary-fixed": "#d5e3ff",
+            "surface-bright": "#faf9fc",
+            "on-tertiary-container": "#bf895b",
+            "on-secondary": "#ffffff",
+            "error-container": "#ffdad6",
+            "outline": "#74777f",
+            "secondary": "#006c4e",
+            "surface-tint": "#455f87",
+            "surface-container-high": "#e9e7eb",
+            "on-tertiary-fixed-variant": "#663d16",
+            "error": "#ba1a1a",
+            "on-surface": "#1a1c1e",
+            "secondary-fixed-dim": "#64dcae",
+            "on-tertiary": "#ffffff",
+            "surface-dim": "#dad9dd",
+            "on-secondary-fixed": "#002115",
+            "on-primary": "#ffffff",
+            "primary": "#001835",
+            "primary-fixed-dim": "#adc8f5"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "md": "24px",
+            "margin-desktop": "120px",
+            "xs": "8px",
+            "unit": "4px",
+            "xl": "64px",
+            "lg": "40px",
+            "sm": "16px",
+            "gutter": "20px",
+            "margin-mobile": "20px"
+          },
+          "fontFamily": {
+            "headline-md": ["Manrope"],
+            "body-lg": ["Manrope"],
+            "label-sm": ["Manrope"],
+            "label-md": ["Manrope"],
+            "headline-sm": ["Manrope"],
+            "display-lg": ["Manrope"],
+            "body-md": ["Manrope"]
+          },
+          "fontSize": {
+            "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+            "body-lg": ["17px", {"lineHeight": "26px", "fontWeight": "400"}],
+            "label-sm": ["11px", {"lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600"}],
+            "label-md": ["13px", {"lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+            "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+            "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+            "body-md": ["15px", {"lineHeight": "22px", "fontWeight": "400"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .frosted-bg {
+      backdrop-filter: blur(8px);
+      background-color: rgba(248, 247, 244, 0.7);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-[#F8F7F4] font-body-md text-on-background overflow-hidden">
+<!-- Background App Screen (Mock Home Screen) -->
+<header class="bg-[#F8F7F4] dark:bg-slate-950 flex justify-between items-center w-full px-5 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-slate-200">
+<img class="w-full h-full object-cover" data-alt="professional headshot of a person with a warm expression in a brightly lit modern office environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAp7s4EIzll8gPyf-WtizF5ANvRsCNajJVyAZTRRGXpLcauifq6udNYEJfjsIAkKuHxoOr2wNdsHIjyNzb__c7C7aV8vqJc_laCUCL2PT5pJ2AwjHTaRjTvw2qk8zNI5BswGTMCsicx-sDD5oJY9ob_NHqX1LbV01Xj9rpu9DzV0bfVbj0ZH5giyup0B_BrVKqER3WaKhudXUwPu7oD8uVCVUtpvqkqL_cudCN2-VHN_-M3DTAhXRmCnUdaXrakSLsMh8tBb-rTHJo"/>
+</div>
+<h1 class="font-['Manrope'] text-lg font-semibold tracking-tight text-[#0F2D52] dark:text-slate-100">Good morning</h1>
+</div>
+<div class="hover:opacity-80 transition-opacity active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-[#0F2D52] dark:text-white" data-icon="switch_account">switch_account</span>
+</div>
+</header>
+<main class="px-gutter pt-8 space-y-lg">
+<div class="space-y-sm">
+<p class="font-label-md text-label-md text-outline">TODAY'S SUMMARY</p>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-white p-6 rounded-[20px] shadow-[0_2px_12px_rgba(0,0,0,0.06)] border border-transparent">
+<span class="material-symbols-outlined text-secondary mb-2" data-icon="favorite">favorite</span>
+<p class="font-display-lg text-display-lg text-primary">72</p>
+<p class="font-label-sm text-label-sm text-outline">BPM AVG</p>
+</div>
+<div class="bg-white p-6 rounded-[20px] shadow-[0_2px_12px_rgba(0,0,0,0.06)] border border-transparent">
+<span class="material-symbols-outlined text-secondary mb-2" data-icon="directions_walk">directions_walk</span>
+<p class="font-display-lg text-display-lg text-primary">8.4k</p>
+<p class="font-label-sm text-label-sm text-outline">STEPS</p>
+</div>
+</div>
+</div>
+<div class="bg-white p-6 rounded-[20px] shadow-[0_2px_12px_rgba(0,0,0,0.06)] space-y-4">
+<div class="flex justify-between items-center">
+<h2 class="font-headline-sm text-headline-sm text-primary">Next Appointment</h2>
+<span class="material-symbols-outlined text-outline" data-icon="calendar_month">calendar_month</span>
+</div>
+<div class="flex items-center gap-4 py-2 border-t border-[#E5E4E0]">
+<div class="w-12 h-12 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="friendly male doctor in professional medical attire smiling in a clean clinic setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCB2d86kLcgdjRuL1J5Au013EyhPmi2DVgYsPmK978JJQOqQUdOcT9ISCxcQnWhs5UFRretpqZMcMv1Qu8V9OEnTUoi55UEL8bJ5yRjC-B-DO_jM9TTFaAULMZb09zF0U-tsh84HAdQF2JdWsbNskdSmyAH82FGlutoR0YZwNL7NRzTFSZTnEbArPnfIslrQrVYngoOZgo9mqDMiL1ugcfiZdBOsOzivJoYViLIR1F-pt1HUQL8oTferV-tEnG-egMsV-Td1Vj41lM"/>
+</div>
+<div>
+<p class="font-body-md font-bold text-primary">Dr. Mark J.</p>
+<p class="font-label-md text-outline">Tomorrow at 10:30 AM</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Nav Bar Shadow Placeholder -->
+<div class="fixed bottom-0 left-0 w-full z-10 flex justify-around items-center px-4 py-3 pb-safe bg-white dark:bg-slate-900 border-t border-[#E5E4E0] dark:border-slate-800 rounded-t-[20px]">
+<div class="flex flex-col items-center justify-center text-[#0F2D52] dark:text-[#0D9E75] font-bold">
+<span class="material-symbols-outlined" data-icon="home" data-weight="fill" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-['Manrope'] text-[11px] font-medium uppercase tracking-wider">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="font-['Manrope'] text-[11px] font-medium uppercase tracking-wider">Schedule</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+<span class="font-['Manrope'] text-[11px] font-medium uppercase tracking-wider">Health</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-['Manrope'] text-[11px] font-medium uppercase tracking-wider">Team</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400">
+<span class="material-symbols-outlined" data-icon="more_horiz">more_horiz</span>
+<span class="font-['Manrope'] text-[11px] font-medium uppercase tracking-wider">More</span>
+</div>
+</div>
+<!-- FROSTED GLASS OVERLAY & BOTTOM SHEET -->
+<div class="fixed inset-0 z-50 flex items-end justify-center bg-black/20 backdrop-blur-[4px]">
+<!-- Bottom Sheet -->
+<div class="w-full max-w-lg bg-[#F8F7F4] rounded-t-[24px] shadow-[0_-8px_24px_rgba(0,0,0,0.12)] p-6 space-y-lg animate-slide-up">
+<!-- Handlebar -->
+<div class="w-12 h-1.5 bg-[#E5E4E0] rounded-full mx-auto mb-4"></div>
+<!-- Header -->
+<div class="text-center">
+<h3 class="font-headline-sm text-[16px] font-bold text-primary">Your Care Team</h3>
+</div>
+<!-- Doctor List -->
+<div class="space-y-sm">
+<!-- Row 1: Active -->
+<div class="flex items-center justify-between p-4 bg-white rounded-[20px] shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-secondary/10">
+<div class="flex items-center gap-sm">
+<div class="relative">
+<div class="w-14 h-14 rounded-full overflow-hidden border-2 border-secondary/20">
+<img class="w-full h-full object-cover" data-alt="professional female doctor in medical attire with a confident smile against a soft warm studio background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-_PoZY0baqkAqCehlMUXaw2Mg2mWAnN1koW_5VXD7xolB8BWo1gW4v2lk9xa94Z_K_6rMMJ1CddAt_GnwJtuCvojTipiuNfXviEE9VCuBsODQpPnXO7eJn35yW94iCBdj_KyFT--veN120suH8F2T3An1lAJzbKWB9qa5LMLttAZSL61LgDl5TFaNVc6JC-YOvEj1ahaecSHqQpouQgWzSDFrxL2TCVSBYgNac4uarnvXOBRpu61V3bC6US6UKHFKGMpSwA1crR4"/>
+</div>
+<div class="absolute -bottom-1 -right-1 w-5 h-5 bg-secondary rounded-full flex items-center justify-center border-2 border-white">
+<span class="material-symbols-outlined text-white text-[12px]" data-icon="check" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+</div>
+<div>
+<p class="font-body-md font-bold text-primary">Dr. Dana Ashraf</p>
+<p class="font-label-md text-outline">Cardiology</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<!-- Row 2: Neutral -->
+<div class="flex items-center justify-between p-4 bg-white/50 rounded-[20px] hover:bg-white transition-all cursor-pointer">
+<div class="flex items-center gap-sm">
+<div class="w-14 h-14 rounded-full overflow-hidden border border-transparent">
+<img class="w-full h-full object-cover" data-alt="male dermatologist in a white coat looking friendly and professional in a clinical room" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEDYvHn7k-55w_xHtQnWVcieg365KE8BRKO0Xhvn_yd8FEO6AH11wjMbFtMwJEb8tVySnSgaT-1GD_IO1icClxbpV_b1Zks4sIcrhOiivmaJ-eufziq78EKyY0SPoN0slkLyDh2oRaNPPGeqngzZaARKQkB7px9iIl3hGcvyg_fWXN7y46NeJ0xaL1VJpvChdk2in5RGt0vuRVAvACCYlGeQofD4OUhLxf5pVJv7Nzb0dE06-kgaY4y_oc1HTb1TS9GYrycOAlexs"/>
+</div>
+<div>
+<p class="font-body-md font-medium text-on-surface">Dr. Mark J.</p>
+<p class="font-label-md text-outline">Dermatology</p>
+</div>
+</div>
+</div>
+<!-- Row 3: Neutral -->
+<div class="flex items-center justify-between p-4 bg-white/50 rounded-[20px] hover:bg-white transition-all cursor-pointer">
+<div class="flex items-center gap-sm">
+<div class="w-14 h-14 rounded-full overflow-hidden border border-transparent">
+<img class="w-full h-full object-cover" data-alt="kind nurse health coach smiling warmly, wearing medical scrubs in a sunlit modern clinic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDecEHxoF4LBE_ueKl0Ky9CDCgylB_lbgUxlQsL08LcPYYxlf-Rl3JWi8uWSc6qw_ZugYwINNJy1r7T8w9loK0i_c122VUmdIGkVcFiFWMo2N85dxeT85KryX0IcHJ0cKd3Aaw24wBCF7_1m9uEIgW-_fxN37fsHarCvDwG6zdcLxxy4jkNq1q7gWXXBkCOs_k-o1BoSqVOE65ZlCkChdsVcJfpVXzXutDyD0skyB_fEza3Ym0OSNK7iXieJCaI4MkgSm53bTelExg"/>
+</div>
+<div>
+<p class="font-body-md font-medium text-on-surface">Nurse Sarah K.</p>
+<p class="font-label-md text-outline">Health Coach</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Button -->
+<button class="w-full h-[52px] border-2 border-primary-container text-primary-container font-headline-sm text-[15px] rounded-full flex items-center justify-center gap-2 hover:bg-primary-container/5 active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span>
+        Manage Doctors
+      </button>
+<!-- Bottom Spacer for Home Indicator -->
+<div class="h-6"></div>
+</div>
+</div>
+</body></html>

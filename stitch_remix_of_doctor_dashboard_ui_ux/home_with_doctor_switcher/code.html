@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed-variant": "#00513a",
+                    "inverse-primary": "#adc8f5",
+                    "tertiary": "#291300",
+                    "primary-container": "#0f2d52",
+                    "inverse-surface": "#2f3033",
+                    "secondary-container": "#7ef5c6",
+                    "tertiary-fixed": "#ffdcc1",
+                    "on-primary-fixed": "#001b3b",
+                    "on-secondary-container": "#007152",
+                    "on-background": "#1a1c1e",
+                    "outline-variant": "#c4c6cf",
+                    "background": "#faf9fc",
+                    "on-primary-container": "#7b95c0",
+                    "on-error-container": "#93000a",
+                    "surface-container": "#efedf1",
+                    "on-tertiary-fixed": "#2e1500",
+                    "surface-container-low": "#f4f3f7",
+                    "tertiary-fixed-dim": "#f6ba88",
+                    "on-error": "#ffffff",
+                    "secondary-fixed": "#81f8c9",
+                    "on-surface-variant": "#43474e",
+                    "tertiary-container": "#472400",
+                    "on-primary-fixed-variant": "#2d476e",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-on-surface": "#f1f0f4",
+                    "surface-container-highest": "#e3e2e6",
+                    "surface": "#faf9fc",
+                    "surface-variant": "#e3e2e6",
+                    "primary-fixed": "#d5e3ff",
+                    "surface-bright": "#faf9fc",
+                    "on-tertiary-container": "#bf895b",
+                    "on-secondary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "outline": "#74777f",
+                    "secondary": "#006c4e",
+                    "surface-tint": "#455f87",
+                    "surface-container-high": "#e9e7eb",
+                    "on-tertiary-fixed-variant": "#663d16",
+                    "error": "#ba1a1a",
+                    "on-surface": "#1a1c1e",
+                    "secondary-fixed-dim": "#64dcae",
+                    "on-tertiary": "#ffffff",
+                    "surface-dim": "#dad9dd",
+                    "on-secondary-fixed": "#002115",
+                    "on-primary": "#ffffff",
+                    "primary": "#001835",
+                    "primary-fixed-dim": "#adc8f5"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "24px",
+                    "margin-desktop": "120px",
+                    "xs": "8px",
+                    "unit": "4px",
+                    "xl": "64px",
+                    "lg": "40px",
+                    "sm": "16px",
+                    "gutter": "20px",
+                    "margin-mobile": "20px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Manrope"],
+                    "body-lg": ["Manrope"],
+                    "label-sm": ["Manrope"],
+                    "label-md": ["Manrope"],
+                    "headline-sm": ["Manrope"],
+                    "display-lg": ["Manrope"],
+                    "body-md": ["Manrope"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-lg": ["17px", {"lineHeight": "26px", "fontWeight": "400"}],
+                    "label-sm": ["11px", {"lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600"}],
+                    "label-md": ["13px", {"lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                    "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-md": ["15px", {"lineHeight": "22px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #F8F7F4; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .avatar-stack > img {
+            border: 2px solid white;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-surface antialiased">
+<!-- TopAppBar -->
+<header class="bg-[#F8F7F4] dark:bg-slate-950 text-[#0F2D52] dark:text-slate-100 flex justify-between items-center w-full px-5 py-4 sticky top-0 z-40">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-white shadow-sm">
+<img alt="Ahmed's profile" class="w-full h-full object-cover" data-alt="Portrait of a middle-aged man with a friendly expression and professional attire in a bright office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUhjg3DBGRmMlvDYCofPm-Bb1R9XA_JVXu-4ghbAE-naAyQi5X4WpJzwRIqDeB0fJm3gZqXeOKtCc_6Ws_lNKhl9QD_zPjPA6TqrmTob-7NpDFgnP7h9JoBVZenYh2iU7g_rxI-klYWpYid14A_72hGcvMIE6tAGXVlDaGYmQgJKBqjOcdCHPfJnWXQHVcgnlSm-fZi3CLxhZdZI_mqWnD2Syd4jupF01M4Lj6vj0qPLwv1A0DZy1U3_qweXk9vSRO9rmrkMv1Vlc"/>
+</div>
+<h1 class="font-['Manrope'] text-lg font-semibold tracking-tight">Good morning</h1>
+</div>
+<button aria-label="Switch Doctor" class="relative flex items-center hover:opacity-80 transition-opacity active:scale-95 transition-transform duration-200">
+<div class="flex -space-x-3 avatar-stack">
+<img alt="Dr. Dana" class="inline-block h-8 w-8 rounded-full ring-2 ring-white" data-alt="Professional headshot of a female doctor in a white lab coat with a warm, confident smile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCm0I_Y-q0IRf1Hu4UPqGFXge_egkGMfyvszpJDDVoEoVZZ_TGA3JWqwX2dbYXlpAbmzM1oji-v0qG-IT8JW_lsiEhES8grrxC8JFD1k95XSScFStOHUK6ifECLde6xqmPHhyUZNSha3PzUFTNDG245XzFhPzcVrEjqHEGh41QxEYs7LVp-0fV-1vjxR2Dwxx551Y-dyh2qkRi3BN1NXce5Ngej2gn5Qmwm13Z_xpEp4i3DZwbXVufyWJe-rwNlFO3nN90pdhJYS88"/>
+<img alt="Dr. Mark" class="inline-block h-8 w-8 rounded-full ring-2 ring-white" data-alt="Close-up portrait of a male physician in professional clinical attire against a soft-focus medical background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDI4wYxZCo4CjyslI5HkTQBk5yrSuXg-op5GpcMYLLcFGeFhiXl-qHn-EkMxjQaT5N0fi3_XE4Dy2rlBkXhh_jaajl-umcKWQ0jZ7ex-T02pvqdKapyLjiyJxD2qj7X7Qrk-1LetSxaqxoq1v0kl-hFZd1LFCu29BA23sn58pmPauXpV18XgxvENivUl_6VoGBFS4zY0QYuIUuvwl91MwzDNzYYK-Lag1dq81ku2b70Gp94OvIWDC00wbLxwOxGYBKUZRJp6lPj0Rg"/>
+</div>
+<div class="ml-2 flex items-center justify-center w-6 h-6 bg-primary-container rounded-full text-white">
+<span class="material-symbols-outlined text-[16px]">switch_account</span>
+</div>
+</button>
+</header>
+<main class="px-5 pb-32">
+<!-- Hero Section -->
+<section class="mt-8 mb-10">
+<h2 class="font-display-lg text-display-lg text-primary mb-2">Good morning, Ahmed.</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">You're making great progress on your recovery plan.</p>
+</section>
+<!-- Next Appointment Bento Style -->
+<section class="mb-10">
+<div class="bg-white rounded-[20px] p-6 shadow-[0_2px_12px_rgba(0,0,0,0.06)] flex flex-col md:flex-row gap-6">
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-4">
+<span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md">Next Appointment</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-1">Post-Op Checkup</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">With Dr. Dana Smith</p>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">calendar_today</span>
+<span class="font-label-md text-label-md text-on-surface">Tomorrow, 10:00 AM</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">location_on</span>
+<span class="font-label-md text-label-md text-on-surface">Main Clinic</span>
+</div>
+</div>
+</div>
+<div class="md:w-1/3 flex items-center justify-center">
+<button class="w-full h-[52px] bg-primary-container text-white rounded-xl font-label-md text-label-md flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined">video_call</span>
+                        Check-In Early
+                    </button>
+</div>
+</div>
+</section>
+<!-- Quick Actions -->
+<section class="mb-10">
+<h4 class="font-headline-sm text-headline-sm text-primary mb-5">Quick Actions</h4>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-white p-5 rounded-[20px] shadow-[0_2px_12px_rgba(0,0,0,0.06)] flex flex-col items-start gap-3 hover:bg-slate-50 transition-colors cursor-pointer">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">medication</span>
+</div>
+<span class="font-label-md text-label-md">Log Meds</span>
+</div>
+<div class="bg-white p-5 rounded-[20px] shadow-[0_2px_12px_rgba(0,0,0,0.06)] flex flex-col items-start gap-3 hover:bg-slate-50 transition-colors cursor-pointer">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">chat_bubble</span>
+</div>
+<span class="font-label-md text-label-md">Message Team</span>
+</div>
+<div class="bg-white p-5 rounded-[20px] shadow-[0_2px_12px_rgba(0,0,0,0.06)] flex flex-col items-start gap-3 hover:bg-slate-50 transition-colors cursor-pointer">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined">monitoring</span>
+</div>
+<span class="font-label-md text-label-md">Vitals</span>
+</div>
+<div class="bg-white p-5 rounded-[20px] shadow-[0_2px_12px_rgba(0,0,0,0.06)] flex flex-col items-start gap-3 hover:bg-slate-50 transition-colors cursor-pointer">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">receipt_long</span>
+</div>
+<span class="font-label-md text-label-md">Records</span>
+</div>
+</div>
+</section>
+<!-- Recent Activity -->
+<section class="mb-10">
+<div class="flex justify-between items-end mb-5">
+<h4 class="font-headline-sm text-headline-sm text-primary">Recent Activity</h4>
+<button class="text-secondary font-label-md text-label-md">View All</button>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-4 p-4 bg-white rounded-[20px] shadow-[0_2px_12px_rgba(0,0,0,0.06)]">
+<div class="w-12 h-12 rounded-xl bg-on-secondary-container/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">exercise</span>
+</div>
+<div class="flex-1">
+<p class="font-label-md text-label-md text-on-surface">Physical Therapy Logged</p>
+<p class="text-[12px] text-on-surface-variant">2 hours ago</p>
+</div>
+<div class="text-right">
+<span class="font-label-md text-label-md text-secondary">+20 pts</span>
+</div>
+</div>
+<div class="flex items-center gap-4 p-4 bg-white rounded-[20px] shadow-[0_2px_12px_rgba(0,0,0,0.06)]">
+<div class="w-12 h-12 rounded-xl bg-on-error-container/10 flex items-center justify-center text-error">
+<span class="material-symbols-outlined">error</span>
+</div>
+<div class="flex-1">
+<p class="font-label-md text-label-md text-on-surface">Missed Dosage</p>
+<p class="text-[12px] text-on-surface-variant">Yesterday, 8:00 PM</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant">chevron_right</span>
+</div>
+</div>
+</section>
+<!-- Care Team -->
+<section class="mb-10">
+<h4 class="font-headline-sm text-headline-sm text-primary mb-5">Your Care Team</h4>
+<div class="flex gap-4 overflow-x-auto pb-4 scrollbar-hide">
+<div class="flex-shrink-0 w-[140px] bg-white p-4 rounded-[20px] shadow-[0_2px_12px_rgba(0,0,0,0.06)] text-center">
+<img alt="Dr. Dana" class="w-16 h-16 rounded-full mx-auto mb-3 object-cover" data-alt="Portrait of a female specialist doctor in clinic setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGBYKEt7H3xm-0MLARYacfpFQuOZRycnERl3iiIn9ayIrLEZ4JOPItbaJZP8C4IzUZ-rd7hFJRf9SBwCWPxs4CIGVy0fADa_uTqRBQrI2CYCm8MvrOFEXM6PR8JGpYLYArNIXMw-geZ0n2kn5zCr9u4cr-zUde-Tg5xAIoiA1WyTReCT19LuG4A49WkK1epQShv24PiJ9DPgDsSPLJSolUW5O4R_Q9wZGIY4qjqV7-d-3_HeQlRNrisNu4X8G61a-G2qPUPWkTDNY"/>
+<p class="font-label-md text-label-md text-on-surface leading-tight">Dr. Dana Smith</p>
+<p class="text-[11px] text-on-surface-variant">Cardiology</p>
+</div>
+<div class="flex-shrink-0 w-[140px] bg-white p-4 rounded-[20px] shadow-[0_2px_12px_rgba(0,0,0,0.06)] text-center">
+<img alt="Dr. Mark" class="w-16 h-16 rounded-full mx-auto mb-3 object-cover" data-alt="Portrait of a male physical therapist in professional clinical wear" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8ozhDCjhT3SZvN47t4_XHw8oGmVfS31pqJZlukINX98PdcAphzFTXiegeZtEsWWIItRn_LPfINzsW2A-jBG-qmRbL6ziT3uaz8jL0NdnHN6k2VEOfNO_4CDSMTC2ZcbxKVu-lQ22a7P3xrZPDvLHPiCNQ1p1DH0Ryvo1zwFqXRoxQ5Ytceb0xRuKJQdDXN4oy3O_TXr8ioFU1RMPMgXqW6exOG-sS9Kpm98LlMbhOjRNbIP02SHiKQwCEJDdZZeQsthTiapsgTN4"/>
+<p class="font-label-md text-label-md text-on-surface leading-tight">Dr. Mark Wilson</p>
+<p class="text-[11px] text-on-surface-variant">Surgery</p>
+</div>
+<div class="flex-shrink-0 w-[140px] bg-white p-4 rounded-[20px] shadow-[0_2px_12px_rgba(0,0,0,0.06)] text-center border-2 border-dashed border-outline-variant flex flex-col items-center justify-center">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-outline mb-2">
+<span class="material-symbols-outlined">add</span>
+</div>
+<p class="text-[11px] font-semibold text-outline">Add Specialist</p>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-white dark:bg-slate-900 shadow-[0_-2px_12px_rgba(0,0,0,0.06)] border-t border-[#E5E4E0] dark:border-slate-800 rounded-t-[20px] flex justify-around items-center px-4 py-3 pb-safe">
+<!-- Home Active -->
+<a class="flex flex-col items-center justify-center text-[#0F2D52] dark:text-[#0D9E75] font-bold active:scale-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined" data-weight="fill" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-['Manrope'] text-[11px] font-medium uppercase tracking-wider mt-1">Home</span>
+</a>
+<!-- Schedule Inactive -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-[#0D9E75] transition-colors active:scale-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-['Manrope'] text-[11px] font-medium uppercase tracking-wider mt-1">Schedule</span>
+</a>
+<!-- Health Inactive -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-[#0D9E75] transition-colors active:scale-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">favorite</span>
+<span class="font-['Manrope'] text-[11px] font-medium uppercase tracking-wider mt-1">Health</span>
+</a>
+<!-- Team Inactive -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-[#0D9E75] transition-colors active:scale-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-['Manrope'] text-[11px] font-medium uppercase tracking-wider mt-1">Team</span>
+</a>
+<!-- More Inactive -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-[#0D9E75] transition-colors active:scale-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">more_horiz</span>
+<span class="font-['Manrope'] text-[11px] font-medium uppercase tracking-wider mt-1">More</span>
+</a>
+</nav>
+</body></html>

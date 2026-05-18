@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Medical Records - CareConnect</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#1a1c1e",
+                        "secondary-fixed-dim": "#64dcae",
+                        "on-primary-fixed": "#001b3b",
+                        "tertiary-fixed": "#ffdcc1",
+                        "on-primary-container": "#7b95c0",
+                        "surface-dim": "#dad9dd",
+                        "surface-container-low": "#f4f3f7",
+                        "surface": "#faf9fc",
+                        "primary-container": "#0f2d52",
+                        "background": "#faf9fc",
+                        "on-primary-fixed-variant": "#2d476e",
+                        "secondary": "#006c4e",
+                        "primary": "#001835",
+                        "tertiary-fixed-dim": "#f6ba88",
+                        "tertiary": "#291300",
+                        "on-secondary-fixed": "#002115",
+                        "outline": "#74777f",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-error-container": "#93000a",
+                        "surface-bright": "#faf9fc",
+                        "on-tertiary-fixed-variant": "#663d16",
+                        "primary-fixed-dim": "#adc8f5",
+                        "on-surface-variant": "#43474e",
+                        "surface-container": "#efedf1",
+                        "tertiary-container": "#472400",
+                        "on-secondary-fixed-variant": "#00513a",
+                        "secondary-fixed": "#81f8c9",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-container": "#bf895b",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#455f87",
+                        "on-tertiary-fixed": "#2e1500",
+                        "surface-container-highest": "#e3e2e6",
+                        "on-secondary-container": "#007152",
+                        "outline-variant": "#c4c6cf",
+                        "on-surface": "#1a1c1e",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#2f3033",
+                        "inverse-on-surface": "#f1f0f4",
+                        "secondary-container": "#7ef5c6",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#d5e3ff",
+                        "surface-container-high": "#e9e7eb",
+                        "surface-variant": "#e3e2e6",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#adc8f5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "64px",
+                        "xs": "8px",
+                        "unit": "4px",
+                        "margin-desktop": "120px",
+                        "sm": "16px",
+                        "gutter": "20px",
+                        "margin-mobile": "20px",
+                        "lg": "40px",
+                        "md": "24px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Manrope"],
+                        "headline-sm": ["Manrope"],
+                        "body-md": ["Manrope"],
+                        "display-lg": ["Manrope"],
+                        "body-lg": ["Manrope"],
+                        "label-md": ["Manrope"],
+                        "headline-md": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["11px", {"lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                        "body-md": ["15px", {"lineHeight": "22px", "fontWeight": "400"}],
+                        "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "body-lg": ["17px", {"lineHeight": "26px", "fontWeight": "400"}],
+                        "label-md": ["13px", {"lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #F8F7F4;
+            font-family: 'Manrope', sans-serif;
+        }
+        .frosted-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            border-radius: 20px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-background min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="bg-[#F8F7F4] dark:bg-slate-950 docked full-width top-0 border-b border-[#E5E4E0] dark:border-slate-800 flat no shadows flex justify-between items-center w-full px-5 h-16 sticky z-50">
+<div class="flex items-center gap-4">
+<button class="text-[#0F2D52] dark:text-slate-100 hover:opacity-80 transition-opacity active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-manrope text-lg font-bold text-[#0F2D52] dark:text-white tracking-tight">CareConnect</h1>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-fixed overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Close up portrait of Alex Johnson, a patient with a friendly expression and professional look, soft indoor lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0DX7MaVz-gXPwRW_KseswZ6oO8IInfIDgxUdQG73CFEgNuVdOjBRyPjmagIl7MABzjV1OxWqJyHnLHZnfWwqiMp7GcvPjhy_uTLDYcDJPaKU5EteT_YEqZDPi_7KAOwL-DIKhtZMA5ygarpehebD7ob8iIbdKyqC9rItdn3cyrwkjrZW1MClQJhnhevgj3MMfsgZr-uuSTeQrWt-EIzHCGextpH_Hr5MNofg7ollsbS0hCu3Gj5nM9PGXeqiWCSvcNE-dHfUHKqE"/>
+</div>
+</div>
+</header>
+<main class="max-w-3xl mx-auto px-5 mt-8">
+<!-- Header Section -->
+<section class="mb-lg">
+<h2 class="font-headline-md text-primary text-headline-md mb-2">My Medical Records</h2>
+<p class="font-body-md text-on-surface-variant text-body-md mb-md">All your visits and diagnoses in one place</p>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full h-12 pl-12 pr-4 bg-white border border-[#E5E4E0] rounded-[12px] focus:ring-2 focus:ring-primary-container focus:border-primary-container outline-none transition-all font-body-md" placeholder="Search by doctor or diagnosis..." type="text"/>
+</div>
+</section>
+<!-- Filters Section -->
+<section class="mb-lg overflow-x-auto -mx-5 px-5 scrollbar-hide">
+<div class="flex gap-2 whitespace-nowrap">
+<button class="px-6 py-2 rounded-full bg-[#0F2D52] text-white font-label-md transition-all active:scale-95">All</button>
+<button class="px-6 py-2 rounded-full bg-white border border-[#E5E4E0] text-on-surface font-label-md hover:bg-surface-container-low transition-all active:scale-95">2024</button>
+<button class="px-6 py-2 rounded-full bg-white border border-[#E5E4E0] text-on-surface font-label-md hover:bg-surface-container-low transition-all active:scale-95">2023</button>
+<button class="px-6 py-2 rounded-full bg-white border border-[#E5E4E0] text-on-surface font-label-md hover:bg-surface-container-low transition-all active:scale-95">Dr. Dana</button>
+<button class="px-6 py-2 rounded-full bg-white border border-[#E5E4E0] text-on-surface font-label-md hover:bg-surface-container-low transition-all active:scale-95">Dr. Sara</button>
+</div>
+</section>
+<!-- Records List -->
+<div class="space-y-md">
+<!-- Record Card 1 -->
+<article class="frosted-card p-md border border-white/50">
+<div class="flex justify-between items-start mb-sm">
+<div>
+<span class="font-label-sm text-secondary uppercase tracking-wider mb-unit block">Today</span>
+<h3 class="font-headline-sm text-primary text-headline-sm">Dr. Dana Ashraf</h3>
+<p class="font-label-md text-on-surface-variant">Cardiology</p>
+</div>
+<div class="p-2 bg-secondary-container/30 rounded-xl">
+<span class="material-symbols-outlined text-secondary" data-icon="monitor_heart">monitor_heart</span>
+</div>
+</div>
+<div class="space-y-4 mb-md">
+<div>
+<p class="font-label-sm text-outline mb-1">Complaint</p>
+<p class="font-body-md text-on-surface">Chest pain and shortness of breath</p>
+</div>
+<div class="p-4 bg-primary-fixed/20 rounded-xl border-l-4 border-primary-container">
+<p class="font-label-sm text-primary-container mb-1">Diagnosis</p>
+<p class="font-headline-sm text-primary-container text-lg">Mild Hypertension</p>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 mb-md">
+<span class="px-3 py-1 bg-surface-container rounded-full flex items-center gap-2 font-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="description">description</span> Prescription
+                    </span>
+<span class="px-3 py-1 bg-surface-container rounded-full flex items-center gap-2 font-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="biotech">biotech</span> Lab Order
+                    </span>
+<span class="px-3 py-1 bg-surface-container rounded-full flex items-center gap-2 font-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="medication">medication</span> 2 medications
+                    </span>
+</div>
+<a class="inline-flex items-center gap-2 font-label-md text-[#0D9E75] hover:opacity-70 transition-opacity" href="#">
+                    View Full Record <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</article>
+<!-- Record Card 2 -->
+<article class="frosted-card p-md border border-white/50">
+<div class="flex justify-between items-start mb-sm">
+<div>
+<span class="font-label-sm text-outline mb-unit block">Nov 2, 2024</span>
+<h3 class="font-headline-sm text-primary text-headline-sm">Dr. Sara Ali</h3>
+<p class="font-label-md text-on-surface-variant">Dermatology</p>
+</div>
+<div class="p-2 bg-secondary-container/30 rounded-xl">
+<span class="material-symbols-outlined text-secondary" data-icon="vaccines">vaccines</span>
+</div>
+</div>
+<div class="space-y-4 mb-md">
+<div class="p-4 bg-primary-fixed/20 rounded-xl border-l-4 border-primary-container">
+<p class="font-label-sm text-primary-container mb-1">Diagnosis</p>
+<p class="font-headline-sm text-primary-container text-lg">Eczema flare-up</p>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 mb-md">
+<span class="px-3 py-1 bg-surface-container rounded-full flex items-center gap-2 font-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="description">description</span> Prescription
+                    </span>
+</div>
+<a class="inline-flex items-center gap-2 font-label-md text-[#0D9E75] hover:opacity-70 transition-opacity" href="#">
+                    View Full Record <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</article>
+</div>
+</main>
+<!-- NavigationDrawer Overlay (Hidden by default) -->
+<aside class="fixed inset-0 z-[60] bg-black/20 backdrop-blur-sm hidden">
+<div class="fixed inset-y-0 left-0 z-[60] flex flex-col p-6 bg-white dark:bg-slate-900 h-full w-80 rounded-r-[20px] shadow-2xl">
+<div class="flex items-center gap-4 mb-8">
+<div class="w-12 h-12 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Patient profile avatar, Alex Johnson, calm professional lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKFhwi6Hoy1B9L3FuWl9kcDve_hSDOEO7496c7pDDAMZecwd84mk2BzJtkU8uvA36k7cEsVF7KLzcNmGpg_kdp93JSi4ihMZ1YkgcuZF2ksvwTjEwiETP_DIp7E5At8KGyhIQMmuu3BlzM2V2siZQlR_hobBoHYAQChyHiwvQwIk0X349uYTJxQGSw_LHtXsZgbcQRp00lvH3FnUgEhAa1RninR90L4D9Ndm4OcJ7oSH3cQFzo6VlozzecuSXaWF-K9QyCOafDyho"/>
+</div>
+<div>
+<h4 class="text-[#0F2D52] font-bold font-manrope">Alex Johnson</h4>
+<p class="text-slate-500 text-xs">Patient ID: 8829-X</p>
+</div>
+</div>
+<nav class="space-y-1 divide-y divide-[#E5E4E0] dark:divide-slate-800">
+<a class="flex items-center gap-3 p-4 bg-teal-50 dark:bg-teal-900/30 text-[#0D9E75] font-bold border-l-4 border-[#0D9E75] font-manrope text-sm" href="#">
+<span class="material-symbols-outlined" data-icon="folder_shared">folder_shared</span> Medical Records
+                </a>
+<a class="flex items-center gap-3 p-4 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all font-manrope text-sm" href="#">
+<span class="material-symbols-outlined" data-icon="prescriptions">prescriptions</span> Prescriptions
+                </a>
+<a class="flex items-center gap-3 p-4 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all font-manrope text-sm" href="#">
+<span class="material-symbols-outlined" data-icon="biotech">biotech</span> Lab Results
+                </a>
+</nav>
+</div>
+</aside>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-white dark:bg-slate-900 docked full-width bottom-0 rounded-t-[20px] border-t border-[#E5E4E0] dark:border-slate-800 shadow-[0_-2px_12px_rgba(0,0,0,0.06)]">
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-[#0F2D52] dark:hover:text-white transition-all font-manrope text-[11px] font-semibold" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span>Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-[#0F2D52] dark:hover:text-white transition-all font-manrope text-[11px] font-semibold" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span>Appointments</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#0D9E75] dark:text-[#0D9E75] bg-teal-50/50 dark:bg-teal-900/20 rounded-xl px-4 py-1 translate-y-[-2px] transition-all font-manrope text-[11px] font-semibold" href="#">
+<span class="material-symbols-outlined" data-icon="chat_bubble" style="font-variation-settings: 'FILL' 1;">chat_bubble</span>
+<span>Chat</span>
+</a>
+</nav>
+</body></html>

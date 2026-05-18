@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DocLink Patient Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-high": "#e9e7eb",
+                    "on-surface": "#1a1c1e",
+                    "primary": "#001835",
+                    "tertiary-fixed": "#ffdcc1",
+                    "surface-container-low": "#f4f3f7",
+                    "on-error-container": "#93000a",
+                    "on-primary-fixed": "#001b3b",
+                    "outline": "#74777f",
+                    "on-surface-variant": "#43474e",
+                    "on-primary-container": "#7b95c0",
+                    "surface-container-highest": "#e3e2e6",
+                    "tertiary": "#291300",
+                    "on-secondary-fixed-variant": "#00513a",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#007152",
+                    "on-secondary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "surface-bright": "#faf9fc",
+                    "on-primary-fixed-variant": "#2d476e",
+                    "surface-variant": "#e3e2e6",
+                    "surface": "#faf9fc",
+                    "secondary-container": "#7ef5c6",
+                    "secondary-fixed": "#81f8c9",
+                    "on-background": "#1a1c1e",
+                    "surface-tint": "#455f87",
+                    "primary-fixed-dim": "#adc8f5",
+                    "on-secondary-fixed": "#002115",
+                    "on-tertiary-fixed": "#2e1500",
+                    "primary-fixed": "#d5e3ff",
+                    "tertiary-container": "#472400",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-container": "#0f2d52",
+                    "outline-variant": "#c4c6cf",
+                    "surface-dim": "#dad9dd",
+                    "surface-container": "#efedf1",
+                    "secondary-fixed-dim": "#64dcae",
+                    "on-tertiary-fixed-variant": "#663d16",
+                    "on-tertiary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "secondary": "#006c4e",
+                    "background": "#faf9fc",
+                    "tertiary-fixed-dim": "#f6ba88",
+                    "inverse-surface": "#2f3033",
+                    "inverse-on-surface": "#f1f0f4",
+                    "inverse-primary": "#adc8f5"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "20px": "20px",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "16px",
+                    "xl": "64px",
+                    "md": "24px",
+                    "unit": "4px",
+                    "lg": "40px",
+                    "margin-desktop": "120px",
+                    "xs": "8px",
+                    "gutter": "20px",
+                    "margin-mobile": "20px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Manrope"],
+                    "body-lg": ["Manrope"],
+                    "label-md": ["Manrope"],
+                    "body-md": ["Manrope"],
+                    "label-sm": ["Manrope"],
+                    "display-lg": ["Manrope"],
+                    "headline-sm": ["Manrope"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-lg": ["17px", {"lineHeight": "26px", "fontWeight": "400"}],
+                    "label-md": ["13px", {"lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "body-md": ["15px", {"lineHeight": "22px", "fontWeight": "400"}],
+                    "label-sm": ["11px", {"lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600"}],
+                    "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #F8F7F4;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .shadow-soft {
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        /* Drawer animation */
+        #nav-drawer {
+            transition: transform 0.3s ease-in-out;
+            transform: translateX(-100%);
+        }
+        #nav-drawer.open {
+            transform: translateX(0);
+        }
+        #drawer-overlay {
+            transition: opacity 0.3s ease-in-out;
+            pointer-events: none;
+            opacity: 0;
+        }
+        #drawer-overlay.open {
+            pointer-events: auto;
+            opacity: 1;
+        }
+    </style>
+<style>
+        body {
+          min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface antialiased">
+<!-- Side Navigation Drawer -->
+<div class="fixed inset-0 bg-primary/40 backdrop-blur-sm z-[60]" id="drawer-overlay" onclick="toggleDrawer()"></div>
+<aside class="fixed top-0 left-0 h-full w-[80%] max-w-[320px] bg-white z-[70] shadow-2xl flex flex-col" id="nav-drawer">
+<div class="p-6 border-b border-stone-100 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="font-manrope font-bold text-xl text-[#0F2D52] tracking-tight">DocLink</span>
+</div>
+<button class="p-2 -mr-2 text-on-surface-variant active:scale-95" onclick="toggleDrawer()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto py-6">
+<div class="px-6 mb-6">
+<div class="flex items-center gap-4 p-4 bg-surface-container-low rounded-xl">
+<div class="w-12 h-12 rounded-full overflow-hidden border-2 border-white shadow-sm">
+<img class="w-full h-full object-cover" data-alt="close-up portrait of a friendly middle-eastern man in his 30s with short dark hair and a warm expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAnLePFhGzmFU1zJb-OmB9QwGig7yU11NufZLK9qQ7_En-7pflYwXs5wD6IDBxsEfB0Eas9SghPS4rJJAtbUOFmt91IdwzWEZy2iD7vDEEx8Wk0gFVHuPHcy9rFO-K4jrkz5WEHd2GLypF10sbJIL7V9xoa9nbtI4nQcWbDkcuIYbudtLe8oGS8GlcDxXJF4wXKtIWf_xgKiaiWONWqp8fPXM2uIk7PQNLCtJUfillx1YipGk2HzNVuJc5ZQUnXRfI8pDgXasfc8U"/>
+</div>
+<div>
+<p class="font-bold text-primary-container">Ahmed</p>
+<p class="text-label-sm text-on-surface-variant">Patient Portal</p>
+</div>
+</div>
+</div>
+<nav class="space-y-1 px-4">
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-primary-container hover:bg-surface-container active:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined text-primary-container/70">description</span>
+<span class="text-body-md font-medium">Medical Records</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-primary-container hover:bg-surface-container active:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined text-primary-container/70">pill</span>
+<span class="text-body-md font-medium">Prescriptions</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-primary-container hover:bg-surface-container active:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined text-primary-container/70">science</span>
+<span class="text-body-md font-medium">Lab Results</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-primary-container hover:bg-surface-container active:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined text-primary-container/70">group</span>
+<span class="text-body-md font-medium">Care Team</span>
+</a>
+<div class="h-[1px] bg-stone-100 my-4 mx-4"></div>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-primary-container hover:bg-surface-container active:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined text-primary-container/70">person</span>
+<span class="text-body-md font-medium">Profile</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-primary-container hover:bg-surface-container active:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined text-primary-container/70">settings</span>
+<span class="text-body-md font-medium">Settings</span>
+</a>
+</nav>
+</div>
+<div class="p-6 border-t border-stone-100">
+<button class="flex items-center gap-4 px-4 py-3 w-full rounded-lg text-error hover:bg-error-container/10 transition-colors">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-body-md font-medium">Sign Out</span>
+</button>
+</div>
+</aside>
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#F8F7F4] border-b border-stone-200 shadow-sm flex justify-between items-center px-5 py-4">
+<div class="flex items-center gap-3">
+<button class="w-10 h-10 flex items-center justify-center text-slate-900 active:scale-95 duration-200 hover:opacity-80 transition-all" onclick="toggleDrawer()">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="font-manrope font-semibold text-xl font-bold text-[#0F2D52] tracking-tight">DocLink</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center text-slate-900 active:scale-95 duration-200 hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<main class="pt-24 pb-32 px-gutter space-y-lg max-w-lg mx-auto">
+<!-- Hero Section -->
+<section class="space-y-sm">
+<h1 class="text-display-lg font-display-lg text-primary-container leading-tight">
+            Good morning, <br/>Ahmed.
+        </h1>
+<div class="glass-card rounded-20px p-md flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="bg-[#0D9E75]/10 w-10 h-10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[#0D9E75]" data-icon="verified_user" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+<div>
+<p class="text-label-md font-label-md text-primary-container/60 uppercase">Health Status</p>
+<p class="text-headline-sm font-headline-sm text-primary-container">All results reviewed ✓</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Next Appointment Section -->
+<section class="space-y-sm">
+<h2 class="text-headline-sm font-headline-sm text-primary-container">Next Appointment</h2>
+<div class="bg-surface-container-lowest rounded-20px shadow-soft overflow-hidden border-t-4 border-[#0F2D52]">
+<div class="p-md space-y-md">
+<div class="flex items-center gap-4">
+<div class="w-14 h-14 rounded-xl overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="professional medical headshot of a female doctor in a white coat with a friendly and reassuring smile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUF9FTD7b7thtWraOST3pHGd42bpXrnf5x79IeUMcKmQApP1m-wi4EpFEbT7_FJCVRSNBv21jypdbClkVfT794RszRFLt9g4XPwIQrddvpO76QaI7mZ8CW3QqZgYoYaxRVQI3zva5sxcRDHuuRqqstcY4XHBelYyK9PAUtX6zsvawo0u9mCtE8UKyUB2JIXd3SbuRrg1UgxIAjAY5eR50T8muwq11ruZDk5mPA4XzU4FvDLXpAEZx721f1ClJYlPiLzYP8cj-cFAY"/>
+</div>
+<div>
+<p class="text-headline-sm font-headline-sm text-primary-container">Dr. Dana Ashraf</p>
+<p class="text-body-md font-body-md text-on-surface-variant">Cardiology Specialist</p>
+</div>
+</div>
+<div class="flex items-center gap-2 py-3 border-y border-stone-100">
+<span class="material-symbols-outlined text-[#0D9E75]" data-icon="calendar_today">calendar_today</span>
+<span class="text-body-md font-body-md font-semibold text-primary-container">Tomorrow, 10:30 AM</span>
+</div>
+<div class="flex gap-4">
+<button class="flex-1 py-3 text-label-md font-label-md text-[#0D9E75] hover:opacity-80 transition-opacity flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="near_me">near_me</span>
+                        Get Directions
+                    </button>
+<button class="flex-1 py-3 text-label-md font-label-md text-primary-container hover:opacity-80 transition-opacity border border-stone-100 rounded-lg">
+                        View Details
+                    </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Quick Actions Grid -->
+<section class="space-y-sm">
+<h2 class="text-headline-sm font-headline-sm text-primary-container">Quick Actions</h2>
+<div class="grid grid-cols-2 gap-4">
+<!-- Book Visit -->
+<div class="bg-surface-container-lowest p-md rounded-20px shadow-soft flex flex-col gap-3 active:scale-95 transition-all duration-200">
+<div class="w-12 h-12 rounded-full bg-primary-container/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-[#0F2D52]" data-icon="calendar_month">calendar_month</span>
+</div>
+<p class="text-label-md font-label-md text-primary-container">Book Visit</p>
+</div>
+<!-- My Records -->
+<div class="bg-surface-container-lowest p-md rounded-20px shadow-soft flex flex-col gap-3 active:scale-95 transition-all duration-200">
+<div class="w-12 h-12 rounded-full bg-secondary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-[#0D9E75]" data-icon="folder">folder</span>
+</div>
+<p class="text-label-md font-label-md text-primary-container">My Records</p>
+</div>
+<!-- Prescriptions -->
+<div class="bg-surface-container-lowest p-md rounded-20px shadow-soft flex flex-col gap-3 active:scale-95 transition-all duration-200">
+<div class="w-12 h-12 rounded-full bg-orange-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-orange-600" data-icon="pill">pill</span>
+</div>
+<p class="text-label-md font-label-md text-primary-container">Prescriptions</p>
+</div>
+<!-- Lab Results -->
+<div class="bg-surface-container-lowest p-md rounded-20px shadow-soft flex flex-col gap-3 active:scale-95 transition-all duration-200">
+<div class="w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-purple-600" data-icon="science">science</span>
+</div>
+<p class="text-label-md font-label-md text-primary-container">Lab Results</p>
+</div>
+</div>
+</section>
+<!-- Recent Activity -->
+<section class="space-y-sm">
+<h2 class="text-headline-sm font-headline-sm text-primary-container">Recent Activity</h2>
+<div class="bg-surface-container-lowest rounded-20px shadow-soft p-md space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-green-500"></div>
+<p class="text-body-md font-body-md font-medium text-primary-container">Prescription ready</p>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">2h ago</span>
+</div>
+<div class="h-[1px] w-full bg-stone-100"></div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-blue-500"></div>
+<p class="text-body-md font-body-md font-medium text-primary-container">Lab result uploaded</p>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Yesterday</span>
+</div>
+<div class="h-[1px] w-full bg-stone-100"></div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-orange-400"></div>
+<p class="text-body-md font-body-md font-medium text-primary-container">Appointment reminder</p>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Jan 15</span>
+</div>
+</div>
+</section>
+<!-- Care Team Section -->
+<section class="space-y-sm pb-10">
+<div class="flex items-center justify-between">
+<h2 class="text-headline-sm font-headline-sm text-primary-container">Your Care Team</h2>
+<button class="text-label-md font-semibold text-[#0D9E75]">View All</button>
+</div>
+<div class="flex gap-4 overflow-x-auto hide-scrollbar -mx-gutter px-gutter">
+<div class="flex-shrink-0 bg-surface-container-lowest px-4 py-3 rounded-full shadow-soft flex items-center gap-3 border border-stone-100">
+<div class="w-8 h-8 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="portrait of a male doctor with a calm smile and professional demeanor" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD00S15DUM8CsPBuhlQyPmIAsdmJUEaJrRIXcD_7gJIEGfIDXxPy_KAjcYKM1x9w6uDVL2W510eOVW5RFuR4HyxdZ_FZfbtLO06OczvaZ_025eEaemD2XuQcAbFuWVIQ_6pycv3GA7QkzRwmuFiquBPWqHHG4RrC9Qg9tWy2f2tNai-H9ugGZiOpvZxoTW0unB1Njtu_imlF1LEjwdaLUpeigMwTPX43ii-sb51Sv7Y258gmWidRzuOtmpJfQY03QdGEf1Rq8nPCKk"/>
+</div>
+<div class="whitespace-nowrap">
+<p class="text-label-md font-label-md text-primary-container">Dr. James Wilson</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant">General Practitioner</p>
+</div>
+</div>
+<div class="flex-shrink-0 bg-surface-container-lowest px-4 py-3 rounded-full shadow-soft flex items-center gap-3 border border-stone-100">
+<div class="w-8 h-8 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="close-up of a female medical professional in scrubs looking focused and caring" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAui96Zb3BUQjd-IafXEubN-jFmz1Tc25dg2FUK2tRv7IRVjZJpafV-xlCAJQvu3hsrogF1WU21PoK7UICSS8_9GPN3zDwDiNCmHJcBCmAmf55jiYYNQ4bQZucMYE4x4SWtjBSC42905b-9l5lWCmYfyk15hZhKSB4nJCv4ciE84Z_7E1pGaiovPMYs4koizCpj6ML05-feVkUNQa0o2V7-gtNVXoboT529EXFP1gdQH4HExGKqSCQeu2Y5_VcCL2fkOZJRUD8gGN4"/>
+</div>
+<div class="whitespace-nowrap">
+<p class="text-label-md font-label-md text-primary-container">Nurse Sarah K.</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Health Coach</p>
+</div>
+</div>
+<div class="flex-shrink-0 bg-surface-container-lowest px-4 py-3 rounded-full shadow-soft flex items-center gap-3 border border-stone-100">
+<div class="w-8 h-8 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="portrait of a doctor with glasses and a friendly smile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCR-CrLX0eabqh1J85m6xU-uOjfluArvf2mtNJdPRxQL5onX7lwQZh3-LKCZE4uPU0dGtUO-dJNkQ6-ArNF5S9eRolQbfjYKgPnVv5Cs7d9GJTaAqpQUErSC4V0znP0lU5ZJ6FEJXzMhbm0GNFo_4fBJBZh1eLpD2m2OJhu4uUxigxnFJ_eWRufUbwOAxjGdqDtLDMIrQHtyGMjaxLkfFnXlJNljaZQfDOo5YjJcRG3WopW4-t2qJ8UEBDJ4noZrwJGCVyfXOFbkhI"/>
+</div>
+<div class="whitespace-nowrap">
+<p class="text-label-md font-label-md text-primary-container">Dr. Robert Chen</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Neurologist</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full h-20 flex justify-around items-center px-6 pb-safe bg-white/95 backdrop-blur-xl z-50 border-t border-stone-100 shadow-[0_-4px_16px_rgba(0,0,0,0.04)]">
+<button class="flex flex-col items-center justify-center flex-1 gap-1 group">
+<div class="flex items-center justify-center w-12 h-8 rounded-full bg-secondary-container/20 text-[#0D9E75] group-active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined text-[24px]" data-icon="home" style="font-variation-settings: 'FILL' 1;">home</span>
+</div>
+<span class="font-manrope text-[11px] font-bold text-[#0D9E75]">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center flex-1 gap-1 group">
+<div class="flex items-center justify-center w-12 h-8 rounded-full text-stone-400 group-active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined text-[24px]" data-icon="calendar_today">calendar_today</span>
+</div>
+<span class="font-manrope text-[11px] font-semibold text-stone-500">Appointments</span>
+</button>
+<button class="flex flex-col items-center justify-center flex-1 gap-1 group">
+<div class="flex items-center justify-center w-12 h-8 rounded-full text-stone-400 group-active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined text-[24px]" data-icon="chat_bubble">chat_bubble</span>
+</div>
+<span class="font-manrope text-[11px] font-semibold text-stone-500">Chat</span>
+</button>
+</nav>
+<script>
+    function toggleDrawer() {
+        const drawer = document.getElementById('nav-drawer');
+        const overlay = document.getElementById('drawer-overlay');
+        const isOpen = drawer.classList.contains('open');
+        
+        if (isOpen) {
+            drawer.classList.remove('open');
+            overlay.classList.remove('open');
+            document.body.style.overflow = '';
+        } else {
+            drawer.classList.add('open');
+            overlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+    }
+</script>
+</body></html>

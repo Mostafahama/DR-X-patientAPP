@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-variant": "#e3e2e6",
+                    "error": "#ba1a1a",
+                    "secondary-fixed": "#81f8c9",
+                    "on-secondary": "#ffffff",
+                    "on-primary-container": "#7b95c0",
+                    "secondary": "#006c4e",
+                    "on-secondary-container": "#007152",
+                    "on-background": "#1a1c1e",
+                    "surface-dim": "#dad9dd",
+                    "outline": "#74777f",
+                    "on-error": "#ffffff",
+                    "primary": "#001835",
+                    "on-tertiary-fixed-variant": "#663d16",
+                    "tertiary": "#291300",
+                    "surface-container": "#efedf1",
+                    "primary-fixed-dim": "#adc8f5",
+                    "on-tertiary-fixed": "#2e1500",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed": "#d5e3ff",
+                    "tertiary-fixed": "#ffdcc1",
+                    "surface-tint": "#455f87",
+                    "tertiary-container": "#472400",
+                    "surface-container-high": "#e9e7eb",
+                    "on-secondary-fixed-variant": "#00513a",
+                    "on-primary": "#ffffff",
+                    "surface-container-low": "#f4f3f7",
+                    "primary-container": "#0f2d52",
+                    "on-tertiary-container": "#bf895b",
+                    "on-primary-fixed": "#001b3b",
+                    "tertiary-fixed-dim": "#f6ba88",
+                    "surface-container-highest": "#e3e2e6",
+                    "surface-bright": "#faf9fc",
+                    "inverse-primary": "#adc8f5",
+                    "on-tertiary": "#ffffff",
+                    "surface": "#faf9fc",
+                    "secondary-container": "#7ef5c6",
+                    "on-surface-variant": "#43474e",
+                    "on-error-container": "#93000a",
+                    "background": "#faf9fc",
+                    "inverse-surface": "#2f3033",
+                    "secondary-fixed-dim": "#64dcae",
+                    "on-primary-fixed-variant": "#2d476e",
+                    "outline-variant": "#c4c6cf",
+                    "on-surface": "#1a1c1e",
+                    "inverse-on-surface": "#f1f0f4",
+                    "on-secondary-fixed": "#002115",
+                    "error-container": "#ffdad6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "24px",
+                    "sm": "16px",
+                    "container-padding": "32px",
+                    "xl": "64px",
+                    "gutter": "24px",
+                    "unit": "4px",
+                    "xs": "8px",
+                    "lg": "40px"
+            },
+            "fontFamily": {
+                    "caption": ["Manrope"],
+                    "body-lg": ["Manrope"],
+                    "display": ["Manrope"],
+                    "h2": ["Manrope"],
+                    "body-md": ["Manrope"],
+                    "label-caps": ["Manrope"],
+                    "h3": ["Manrope"],
+                    "h1": ["Manrope"]
+            },
+            "fontSize": {
+                    "caption": ["14px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "display": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "h2": ["24px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "h3": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "h1": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .active-tab {
+            box-shadow: 0 2px 8px rgba(15, 45, 82, 0.08);
+        }
+        body {
+            background-color: #faf9fc;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-surface antialiased">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex items-center justify-between px-6 h-16 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-b border-slate-100/50 dark:border-slate-800/50 shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container">
+<img alt="Patient Profile" class="w-full h-full object-cover" data-alt="Close up portrait of a middle-aged male patient with a friendly expression in a brightly lit professional setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAa1h9r9q3MCzHMbq9fBBOY3dU1htMIuqgP8b5tcp5svqF9j0i1BZSpbKXG1L14OTWIt2QQ3NkxwdujJ3F9JfTWyEm6njrP2jxUMyQmopLrfFnEwmLxNYCTRoLCCFkzpkGMNBl9Scx5IMUUKLGbS6a8J9M6oz0cvatVw92aA4E1ii158der16YRTMGyi3FZoxzbGAJG1wXkDBFOHQfi5-oAIC_ZxuPMhNC1gsUEPaXul-KrT37XWgb9jes95tpKhGr3oYIY9dBHZ2g"/>
+</div>
+<h1 class="font-manrope text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-50">My Results</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-slate-50/50 transition-colors active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-slate-900" data-icon="notifications">notifications</span>
+</button>
+</header>
+<main class="pt-20 pb-32 px-6 max-w-md mx-auto">
+<!-- Segmented Control -->
+<div class="bg-surface-container-low p-1 rounded-2xl flex items-center mb-6">
+<button class="flex-1 py-2.5 rounded-xl text-caption font-caption text-on-surface-variant transition-all">
+                Lab Tests
+            </button>
+<button class="flex-1 py-2.5 rounded-xl text-caption font-caption font-bold bg-white text-primary-container shadow-sm active-tab transition-all">
+                Radiology
+            </button>
+</div>
+<!-- Disclaimer Banner -->
+<div class="bg-primary-container text-on-primary-container rounded-[24px] p-5 mb-8 flex gap-4 items-start shadow-sm">
+<div class="mt-1">
+<span class="material-symbols-outlined text-on-primary-container text-[20px]" data-icon="info">info</span>
+</div>
+<div class="flex-1">
+<p class="font-caption text-caption leading-relaxed text-white">
+                    AI analysis is for informational purposes only and should not replace professional medical advice.
+                </p>
+</div>
+</div>
+<!-- Main Content Section: Radiology Results -->
+<div class="space-y-6">
+<!-- Result Card 1 -->
+<div class="glass-card rounded-[24px] overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.04)] border border-white/40">
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div class="flex flex-col gap-1">
+<span class="font-label-caps text-label-caps text-primary/60 uppercase tracking-widest">July 24, 2024</span>
+<h3 class="font-h3 text-h3 text-primary">Chest X-Ray</h3>
+<p class="font-caption text-caption text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="location_on">location_on</span>
+                                Al-Shams Radiology
+                            </p>
+</div>
+<div class="bg-secondary-container/30 px-3 py-1.5 rounded-full flex items-center gap-1.5 border border-secondary/10">
+<div class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></div>
+<span class="font-label-caps text-[10px] text-on-secondary-container font-bold uppercase">Awaiting Review</span>
+</div>
+</div>
+<!-- AI Comment Preview Section -->
+<div class="bg-surface-bright rounded-2xl p-4 border border-outline-variant/30">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-label-caps text-label-caps text-primary/80">AI Insight</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant italic leading-relaxed">
+                            "No significant abnormalities detected in lung fields. Mild cardiomegaly noted."
+                        </p>
+</div>
+<!-- Action Footer -->
+<div class="mt-6 flex items-center justify-between">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-white bg-surface-container flex items-center justify-center overflow-hidden">
+<img alt="Doctor" class="w-full h-full object-cover" data-alt="Headshot of a professional radiologist with a calm and confident demeanor" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_NLhTQhe1knBx0uLy75L-BTUSJvtFMVB4nZN65z4a1-yvhpuBQXAx1SK1L783Jst-OsJdkV1Sr1sWl9OguoVOBAQ9qAlrV288GbpzarXv7t8FYV6iWR03cLAdhgHhPZLFue9An7ZBHi_4I-pFHzeIrMGFOiF_zbHggGjQsCDXvst_jHfToAgMLwIl3XEC_F7wuLnzE32fxTVstpgZEbW5e-VIGA_jurjgyXG5gYPCfSL6AKb7dq-gG8flrZjADVzwaMRtQOMgSU8"/>
+</div>
+</div>
+<button class="bg-primary text-white px-5 py-2 rounded-full font-label-caps text-label-caps flex items-center gap-2 active:scale-95 transition-transform">
+                            View Full Report
+                            <span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bento Grid - More Results / Details -->
+<div class="grid grid-cols-2 gap-4">
+<div class="glass-card rounded-[24px] p-5 flex flex-col justify-between h-40 border border-white/40 shadow-sm">
+<span class="material-symbols-outlined text-secondary text-[24px]" data-icon="description">description</span>
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1">Total Exams</p>
+<h4 class="font-h2 text-h2 text-primary">12</h4>
+</div>
+</div>
+<div class="glass-card rounded-[24px] p-5 flex flex-col justify-between h-40 border border-white/40 shadow-sm relative overflow-hidden">
+<div class="absolute top-0 right-0 w-24 h-24 bg-secondary-container/10 rounded-bl-full -mr-4 -mt-4"></div>
+<span class="material-symbols-outlined text-primary text-[24px]" data-icon="share">share</span>
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1">Quick Share</p>
+<button class="text-secondary font-bold text-caption flex items-center gap-1">
+                            Export PDF
+                            <span class="material-symbols-outlined text-[14px]" data-icon="download">download</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Past History Teaser -->
+<div class="glass-card rounded-[24px] p-6 border border-white/40 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<h4 class="font-h3 text-h3 text-primary">Recent History</h4>
+<button class="text-primary-container font-bold text-caption">See All</button>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between py-2 border-b border-slate-100/50">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-slate-50 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-400" data-icon="radiology">radiology</span>
+</div>
+<div>
+<p class="font-body-md text-primary font-semibold">Brain MRI</p>
+<p class="font-caption text-on-surface-variant">May 12, 2024</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-300" data-icon="chevron_right">chevron_right</span>
+</div>
+<div class="flex items-center justify-between py-2">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-slate-50 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-400" data-icon="radiology">radiology</span>
+</div>
+<div>
+<p class="font-body-md text-primary font-semibold">Abdominal CT</p>
+<p class="font-caption text-on-surface-variant">Mar 08, 2024</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-300" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe pt-3 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-t border-slate-100/50 dark:border-slate-800/50 shadow-[0_-4px_20px_rgba(0,0,0,0.04)] rounded-t-[24px]">
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-4 py-1 hover:text-[#0F2D52] transition-all active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-manrope text-[11px] font-medium tracking-wide uppercase mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#0F2D52] dark:text-blue-400 font-bold bg-slate-50 dark:bg-slate-800/50 rounded-2xl px-4 py-1 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="analytics" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="font-manrope text-[11px] font-medium tracking-wide uppercase mt-1">Results</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-4 py-1 hover:text-[#0F2D52] transition-all active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-manrope text-[11px] font-medium tracking-wide uppercase mt-1">Records</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-4 py-1 hover:text-[#0F2D52] transition-all active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-manrope text-[11px] font-medium tracking-wide uppercase mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

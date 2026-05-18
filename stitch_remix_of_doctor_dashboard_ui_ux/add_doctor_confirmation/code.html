@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#00513a",
+                        "inverse-primary": "#adc8f5",
+                        "tertiary": "#291300",
+                        "primary-container": "#0f2d52",
+                        "inverse-surface": "#2f3033",
+                        "secondary-container": "#7ef5c6",
+                        "tertiary-fixed": "#ffdcc1",
+                        "on-primary-fixed": "#001b3b",
+                        "on-secondary-container": "#007152",
+                        "on-background": "#1a1c1e",
+                        "outline-variant": "#c4c6cf",
+                        "background": "#faf9fc",
+                        "on-primary-container": "#7b95c0",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#efedf1",
+                        "on-tertiary-fixed": "#2e1500",
+                        "surface-container-low": "#f4f3f7",
+                        "tertiary-fixed-dim": "#f6ba88",
+                        "on-error": "#ffffff",
+                        "secondary-fixed": "#81f8c9",
+                        "on-surface-variant": "#43474e",
+                        "tertiary-container": "#472400",
+                        "on-primary-fixed-variant": "#2d476e",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#f1f0f4",
+                        "surface-container-highest": "#e3e2e6",
+                        "surface": "#faf9fc",
+                        "surface-variant": "#e3e2e6",
+                        "primary-fixed": "#d5e3ff",
+                        "surface-bright": "#faf9fc",
+                        "on-tertiary-container": "#bf895b",
+                        "on-secondary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "outline": "#74777f",
+                        "secondary": "#006c4e",
+                        "surface-tint": "#455f87",
+                        "surface-container-high": "#e9e7eb",
+                        "on-tertiary-fixed-variant": "#663d16",
+                        "error": "#ba1a1a",
+                        "on-surface": "#1a1c1e",
+                        "secondary-fixed-dim": "#64dcae",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#dad9dd",
+                        "on-secondary-fixed": "#002115",
+                        "on-primary": "#ffffff",
+                        "primary": "#001835",
+                        "primary-fixed-dim": "#adc8f5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "24px",
+                        "margin-desktop": "120px",
+                        "xs": "8px",
+                        "unit": "4px",
+                        "xl": "64px",
+                        "lg": "40px",
+                        "sm": "16px",
+                        "gutter": "20px",
+                        "margin-mobile": "20px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Manrope"],
+                        "body-lg": ["Manrope"],
+                        "label-sm": ["Manrope"],
+                        "label-md": ["Manrope"],
+                        "headline-sm": ["Manrope"],
+                        "display-lg": ["Manrope"],
+                        "body-md": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-lg": ["17px", {"lineHeight": "26px", "fontWeight": "400"}],
+                        "label-sm": ["11px", {"lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600"}],
+                        "label-md": ["13px", {"lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                        "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "body-md": ["15px", {"lineHeight": "22px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-overlay {
+            background: rgba(15, 45, 82, 0.2);
+            backdrop-filter: blur(8px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-[#F8F7F4] font-['Manrope'] min-h-screen text-on-surface">
+<!-- BACKGROUND CONTENT (The "Home" Screen) -->
+<header class="bg-[#F8F7F4] text-[#0F2D52] font-['Manrope'] text-lg font-semibold tracking-tight flex justify-between items-center w-full px-5 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-white shadow-sm">
+<img alt="Patient profile picture" class="w-full h-full object-cover" data-alt="portrait of a calm middle aged woman smiling gently in a bright airy room with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDo2r416OIix-oGsWAkojyG-Fvs1bRLTfeweWfRb3EgaT30-R-AT6Ru1zuLYypy-JywfhUfqA02caYti0POv9v41JLbdkUxHU82v-qBJ0AySL7AUQPplWxVGuVPbi62z-N6w6QnlqGcraAcBAOFI20bTqAV-P7ul1-ih6lJhUbLovt8SMGgv7LnB8yQZK1sXHrjfUuPPoRsRcN3cUbySAg1-3Jp69f-7lQ5mgS2OsKeoKf-JP7QQb0LsuaiGa4tE3DApwCLpfQpq2s"/>
+</div>
+<span class="text-headline-sm font-headline-sm">Good morning</span>
+</div>
+<button class="hover:opacity-80 transition-opacity active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-2xl" data-icon="switch_account">switch_account</span>
+</button>
+</header>
+<main class="px-gutter pt-8 pb-32">
+<div class="space-y-lg">
+<!-- Next Appointment Card -->
+<div class="bg-white rounded-[20px] p-md shadow-[0_2px_12px_rgba(0,0,0,0.06)]">
+<div class="flex justify-between items-start mb-sm">
+<span class="bg-secondary-container/30 text-secondary px-3 py-1 rounded-full text-label-sm font-label-sm">UPCOMING</span>
+<span class="text-label-md font-label-md text-outline">Today, 2:30 PM</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-primary mb-1">Dr. Sarah Chen</h3>
+<p class="text-body-md font-body-md text-on-surface-variant mb-md">General Check-up</p>
+<div class="flex gap-2">
+<button class="flex-1 bg-primary text-white py-3 rounded-xl font-label-md hover:opacity-90 transition-opacity">Check In</button>
+</div>
+</div>
+<!-- Health Metrics Bento Section -->
+<div class="grid grid-cols-2 gap-gutter">
+<div class="bg-white rounded-[20px] p-md shadow-[0_2px_12px_rgba(0,0,0,0.06)] col-span-1">
+<span class="material-symbols-outlined text-[#0D9E75] mb-2" data-icon="favorite" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<p class="text-label-sm font-label-sm text-outline mb-1 uppercase">HEART RATE</p>
+<div class="flex items-baseline gap-1">
+<span class="text-display-lg font-display-lg text-primary">72</span>
+<span class="text-label-sm font-label-sm text-outline">BPM</span>
+</div>
+</div>
+<div class="bg-white rounded-[20px] p-md shadow-[0_2px_12px_rgba(0,0,0,0.06)] col-span-1">
+<span class="material-symbols-outlined text-tertiary-container mb-2" data-icon="sleep" style="font-variation-settings: 'FILL' 1;">sleep</span>
+<p class="text-label-sm font-label-sm text-outline mb-1 uppercase">SLEEP</p>
+<div class="flex items-baseline gap-1">
+<span class="text-display-lg font-display-lg text-primary">7.5</span>
+<span class="text-label-sm font-label-sm text-outline">HRS</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FROSTED GLASS OVERLAY -->
+<div class="fixed inset-0 z-[60] glass-overlay"></div>
+<!-- BOTTOM SHEET -->
+<div class="fixed bottom-0 left-0 w-full z-[70] flex flex-col">
+<div class="mx-auto mb-3 w-12 h-1.5 bg-white/40 rounded-full"></div>
+<div class="bg-white rounded-t-[24px] shadow-[0_-10px_40px_rgba(0,0,0,0.15)] px-gutter pt-12 pb-10 flex flex-col items-center">
+<!-- Doctor Avatar Section -->
+<div class="relative mb-6">
+<div class="w-24 h-24 rounded-full p-1 bg-white ring-4 ring-[#D5E3FF] shadow-sm overflow-hidden">
+<img alt="Dr. Mark J." class="w-full h-full object-cover rounded-full" data-alt="professional portrait of a friendly male doctor with glasses and white coat in a clean modern medical office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNj-Q6MFFwSUAI8-LMp9Od_-zEHuLId5YsYR9aeGG25gwniH7UjLzP1RAFQwxQXPAH6jhd9Q1DVpUPVM2RVfxodE-_iiRXjJNxO6ll4Vwc18iC_MTt4v93iMXHHR_cxwK5X98WUlnMFvfKTemP3bA6Yf6VmLjPg-lp0XtUrNboCsvMrHib-teDI4jd2_ebRPa3tJipPMBrRBa8lnrU0uQnCPL8DJoAZqmwkiNjwNkl7rb21I_LHBGWJKWRW3G82TIAkzh_JA-MPVY"/>
+</div>
+<div class="absolute bottom-0 right-0 bg-[#0D9E75] text-white p-1.5 rounded-full border-4 border-white">
+<span class="material-symbols-outlined text-[16px] block" data-icon="add" style="font-variation-settings: 'wght' 700;">add</span>
+</div>
+</div>
+<!-- Content Section -->
+<div class="text-center mb-8 max-w-[320px]">
+<h2 class="text-headline-md font-headline-md text-primary mb-3">Add Dr. Mark J. to your care team?</h2>
+<p class="text-body-md font-body-md text-on-surface-variant">You'll be able to switch between your doctors anytime from your profile.</p>
+</div>
+<!-- Doctor Details Row -->
+<div class="w-full bg-surface-container-low rounded-xl p-4 mb-8 flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[#0F2D52]" data-icon="medical_services">medical_services</span>
+</div>
+<div class="flex flex-col text-left">
+<span class="text-label-md font-label-md text-primary">Dermatologist</span>
+<span class="text-body-md font-body-md text-outline">City Health Clinic</span>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="w-full flex flex-col gap-4">
+<button class="w-full h-[56px] bg-[#0F2D52] text-white rounded-[12px] font-headline-sm flex items-center justify-center active:scale-[0.98] transition-transform">
+                    Add Doctor
+                </button>
+<button class="w-full py-3 text-secondary font-label-md hover:underline decoration-2 underline-offset-4">
+                    Cancel
+                </button>
+</div>
+</div>
+</div>
+<!-- BOTTOM NAVBAR (Mandatory from JSON) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-white flex justify-around items-center px-4 py-3 pb-safe shadow-[0_-2px_12px_rgba(0,0,0,0.06)] rounded-t-[20px]">
+<div class="flex flex-col items-center justify-center text-[#0F2D52] font-bold">
+<span class="material-symbols-outlined" data-icon="home" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-['Manrope'] text-[11px] font-medium uppercase tracking-wider">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="font-['Manrope'] text-[11px] font-medium uppercase tracking-wider">Schedule</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+<span class="font-['Manrope'] text-[11px] font-medium uppercase tracking-wider">Health</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-['Manrope'] text-[11px] font-medium uppercase tracking-wider">Team</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400">
+<span class="material-symbols-outlined" data-icon="more_horiz">more_horiz</span>
+<span class="font-['Manrope'] text-[11px] font-medium uppercase tracking-wider">More</span>
+</div>
+</nav>
+</body></html>

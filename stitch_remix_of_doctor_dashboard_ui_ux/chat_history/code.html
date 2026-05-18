@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    body {
+      font-family: 'Manrope', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .chat-card {
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .chat-card:active {
+      transform: scale(0.98);
+      background-color: #f1f0f4;
+    }
+  </style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "outline-variant": "#c4c6cf",
+                  "on-surface": "#1a1c1e",
+                  "inverse-on-surface": "#f1f0f4",
+                  "on-secondary-fixed": "#002115",
+                  "error-container": "#ffdad6",
+                  "inverse-surface": "#2f3033",
+                  "secondary-fixed-dim": "#64dcae",
+                  "on-primary-fixed-variant": "#2d476e",
+                  "on-error-container": "#93000a",
+                  "background": "#faf9fc",
+                  "surface": "#faf9fc",
+                  "secondary-container": "#7ef5c6",
+                  "on-surface-variant": "#43474e",
+                  "inverse-primary": "#adc8f5",
+                  "on-tertiary": "#ffffff",
+                  "surface-container-highest": "#e3e2e6",
+                  "surface-bright": "#faf9fc",
+                  "tertiary-fixed-dim": "#f6ba88",
+                  "primary-container": "#0f2d52",
+                  "on-tertiary-container": "#bf895b",
+                  "on-primary-fixed": "#001b3b",
+                  "surface-container-low": "#f4f3f7",
+                  "tertiary-container": "#472400",
+                  "surface-container-high": "#e9e7eb",
+                  "on-secondary-fixed-variant": "#00513a",
+                  "on-primary": "#ffffff",
+                  "tertiary-fixed": "#ffdcc1",
+                  "surface-tint": "#455f87",
+                  "surface-container-lowest": "#ffffff",
+                  "primary-fixed": "#d5e3ff",
+                  "primary": "#001835",
+                  "on-tertiary-fixed-variant": "#663d16",
+                  "tertiary": "#291300",
+                  "surface-container": "#efedf1",
+                  "primary-fixed-dim": "#adc8f5",
+                  "on-tertiary-fixed": "#2e1500",
+                  "secondary-fixed": "#81f8c9",
+                  "on-secondary": "#ffffff",
+                  "on-primary-container": "#7b95c0",
+                  "secondary": "#006c4e",
+                  "on-secondary-container": "#007152",
+                  "on-background": "#1a1c1e",
+                  "surface-dim": "#dad9dd",
+                  "outline": "#74777f",
+                  "on-error": "#ffffff",
+                  "surface-variant": "#e3e2e6",
+                  "error": "#ba1a1a"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.25rem",
+                  "lg": "0.5rem",
+                  "xl": "0.75rem",
+                  "full": "9999px"
+          },
+          "spacing": {
+                  "margin-mobile": "20px",
+                  "lg": "40px",
+                  "unit": "4px",
+                  "xs": "8px",
+                  "md": "24px",
+                  "sm": "16px",
+                  "margin-desktop": "120px",
+                  "xl": "64px",
+                  "gutter": "20px"
+          },
+          "fontFamily": {
+                  "headline-md": ["Manrope"],
+                  "display-lg": ["Manrope"],
+                  "label-md": ["Manrope"],
+                  "body-lg": ["Manrope"],
+                  "label-sm": ["Manrope"],
+                  "headline-sm": ["Manrope"],
+                  "body-md": ["Manrope"]
+          },
+          "fontSize": {
+                  "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                  "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                  "label-md": ["13px", {"lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                  "body-lg": ["17px", {"lineHeight": "26px", "fontWeight": "400"}],
+                  "label-sm": ["11px", {"lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600"}],
+                  "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                  "body-md": ["15px", {"lineHeight": "22px", "fontWeight": "400"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-[#F8F7F4] text-on-surface antialiased min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="bg-[#F8F7F4] dark:bg-slate-950 flex justify-between items-center w-full px-5 h-16 border-b border-[#E5E4E0] dark:border-slate-800 fixed top-0 z-50">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="professional portrait of a friendly doctor with glasses in a clinical setting, soft lighting, minimalist style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC82-laqs8xyIuqxTRSNDgzlf9RiOnOMTUsvo-SW1RU8zcIzQDVgdV1YxJ61scn51P4AxN1XI-ZkZ8gc7GtkuaUUcsCHAZ8Y-yACWeTq8GnIYdZrj3NmId006ZhTY8_aVqmq9HDxnUwfBOTbJcP6zz4OaxMsxm5NEiFVNl9xJCJcWUH_Z8sOggy8h2BDrMN0hmnQYzofBwQndjjrIJHYLHdU3747n4rUmCcVSoaOh0xwPu6YqIC79L8y7tCDFgoEHgYW5uIh1iLVME"/>
+</div>
+<span class="font-manrope font-black text-[#0F2D52] dark:text-white text-xl tracking-tight">DocLink</span>
+</div>
+<button class="text-[#0F2D52] dark:text-slate-100 hover:opacity-80 transition-opacity active:scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</header>
+<main class="pt-20 px-margin-mobile max-w-2xl mx-auto">
+<!-- Search Bar -->
+<div class="mb-sm">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full bg-surface-container-lowest border border-[#E5E4E0] rounded-xl py-4 pl-12 pr-4 font-body-md text-on-surface focus:ring-1 focus:ring-primary-container focus:border-primary-container outline-none transition-all placeholder:text-outline/50" placeholder="Search conversations..." type="text"/>
+</div>
+</div>
+<!-- Quick Filters -->
+<div class="flex gap-2 mb-md overflow-x-auto pb-2 no-scrollbar">
+<span class="px-4 py-2 bg-primary-container text-white rounded-full font-label-md whitespace-nowrap">All Chats</span>
+<span class="px-4 py-2 bg-white text-on-surface-variant border border-[#E5E4E0] rounded-full font-label-md whitespace-nowrap hover:bg-surface-container transition-colors">Doctors</span>
+<span class="px-4 py-2 bg-white text-on-surface-variant border border-[#E5E4E0] rounded-full font-label-md whitespace-nowrap hover:bg-surface-container transition-colors">Emergency</span>
+</div>
+<!-- Conversations Feed -->
+<div class="space-y-unit">
+<!-- Conversation Item 1 (Unread) -->
+<div class="chat-card flex items-center gap-4 bg-white p-4 rounded-2xl shadow-[0_2px_12px_rgba(0,0,0,0.06)] cursor-pointer">
+<div class="relative">
+<div class="w-14 h-14 rounded-full overflow-hidden">
+<img alt="Dr. Sarah Mitchell" class="w-full h-full object-cover" data-alt="close up of a professional female doctor smiling, wearing a stethoscope, high end medical photography style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBoe23diVOG0cmaRpO8a3FKOJpAMuoWETYGhwJYukV_aD98gvWLCfDXI4VnYiL0Iu6u93UMDOG-sXnwELA8KSZqqAE-yfdz9yPp1ONEnj8ee8RzoNiqy4CZIt02hwLyuDeRzi2_TBwhHD_Xd-aybbo2JPjyNcb0frYpHCvXGu-zl21u8aqsJC1f9RCznK0ifCDwd8HZH-D8mXLqJdj28cwC_zFWT_rjXVxC8KXOO9QTessUNuHCaaqewFjia0ZILbQB79Ucj_MT_GM"/>
+</div>
+<div class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-[#0D9E75] border-2 border-white rounded-full"></div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline">
+<h3 class="font-headline-sm text-on-surface truncate">Dr. Sarah Mitchell</h3>
+<span class="font-label-sm text-on-surface-variant">10:45 AM</span>
+</div>
+<p class="font-body-md text-on-surface font-semibold truncate mt-0.5">The blood test results are looking much better...</p>
+</div>
+<div class="flex flex-col items-end gap-1">
+<div class="w-5 h-5 bg-primary-container rounded-full flex items-center justify-center">
+<span class="text-[10px] text-white font-bold">2</span>
+</div>
+</div>
+</div>
+<!-- Conversation Item 2 (Unread) -->
+<div class="chat-card flex items-center gap-4 bg-white p-4 rounded-2xl shadow-[0_2px_12px_rgba(0,0,0,0.06)] cursor-pointer mt-3">
+<div class="relative">
+<div class="w-14 h-14 rounded-full overflow-hidden">
+<img alt="Dr. James Wilson" class="w-full h-full object-cover" data-alt="portrait of a mature male doctor with a kind expression, soft clinical background, minimalist lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCT9FKGwjpuRxzvEQUg0XkgcHU3MADyYwisI82jrpTxykveYu-IJSwsPE-5er72h8SoGv5l9fPs6ebpX7JfwzxeHFSULvONid6LeW8I1JcGkYgI2HC5n8W6LhEcx9RdCHz2fs9wDMBcOywfGZF2pOrQ8lrcLJR0nZ2cye5Msyho4RkGNKCHmgmlbjSa2koXvqS9Uv6f-ZFa07OXdHffunmCkEXhD4B6yI5j1trfLqo4e9T7GQ0UjV5oyxpOdEPDa02eewz_5XWx_to"/>
+</div>
+<div class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-outline rounded-full border-2 border-white"></div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline">
+<h3 class="font-headline-sm text-on-surface truncate">Dr. James Wilson</h3>
+<span class="font-label-sm text-on-surface-variant">9:12 AM</span>
+</div>
+<p class="font-body-md text-on-surface font-semibold truncate mt-0.5">Please confirm your appointment for tomorrow.</p>
+</div>
+<div class="flex flex-col items-end gap-1">
+<div class="w-5 h-5 bg-primary-container rounded-full flex items-center justify-center">
+<span class="text-[10px] text-white font-bold">1</span>
+</div>
+</div>
+</div>
+<!-- Conversation Item 3 (Read) -->
+<div class="chat-card flex items-center gap-4 bg-white p-4 rounded-2xl shadow-[0_2px_12px_rgba(0,0,0,0.06)] cursor-pointer mt-3 opacity-90">
+<div class="relative">
+<div class="w-14 h-14 rounded-full overflow-hidden">
+<img alt="Dr. Elena Rodriguez" class="w-full h-full object-cover" data-alt="professional profile of a female specialist in medicine, bright clinical setting, soft bokeh background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGuP5qRnuoMNkgaTBeL0lZw-wg-a-nGX8dqNgOd3typ-pJDsAqIwKbNuvWei6NxtWYxuoLd5atKfC6owLNHXMYLGj_u7hNcVQp_p_Gy4YqqRSYt2QpbahMWufI1TFtgf4OrsD5NDGhqJ18Ku-9TOHwCC7b74Ifkx8bpaTqmtHcv4KFD8M_HjijC0eD-ZalsJPxcdNUQrB7_KhvY-U5neklEZrLlqflFxMKxyY3CuaGq9qNi4dBqXdW_yeEcwazAyrkYPSiWvWe2ag"/>
+</div>
+<div class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-[#0D9E75] border-2 border-white rounded-full"></div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline">
+<h3 class="font-headline-sm text-on-surface truncate">Dr. Elena Rodriguez</h3>
+<span class="font-label-sm text-on-surface-variant">Yesterday</span>
+</div>
+<p class="font-body-md text-on-surface-variant truncate mt-0.5">You're welcome! Let me know if the symptoms persist.</p>
+</div>
+</div>
+<!-- Conversation Item 4 (Read) -->
+<div class="chat-card flex items-center gap-4 bg-white p-4 rounded-2xl shadow-[0_2px_12px_rgba(0,0,0,0.06)] cursor-pointer mt-3 opacity-90">
+<div class="relative">
+<div class="w-14 h-14 rounded-full overflow-hidden">
+<img alt="Dr. Marcus Thorne" class="w-full h-full object-cover" data-alt="male cardiologist in a high-end office setting, soft professional lighting, clean minimalist composition" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBasOrfj7FEJ0eDUALiUiu_sXIWWQ0PzC46IZRmB3BbDneQB-ekH7yeM59dhC22imJK2S3clg4HRQRepMZlK9KTzK7VFUGTgwyVb8u5qHPrgnf9Q7RnqH3jo-cv7bI2a_zHnpWZ2Hv_lVTM5KQ2MfXwus9F2ZOZN648WDgq70ZF3fhvDE5DFArjn34g647zyRzADfH8Ya52yrz8-NXDP5hXvXahRITz-5CDFKH2Fnmlc6r6yFhY2FBcKZ-INkx18agCPVvKDXK--Mg"/>
+</div>
+<div class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-outline rounded-full border-2 border-white"></div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline">
+<h3 class="font-headline-sm text-on-surface truncate">Dr. Marcus Thorne</h3>
+<span class="font-label-sm text-on-surface-variant">Monday</span>
+</div>
+<p class="font-body-md text-on-surface-variant truncate mt-0.5">I've sent the prescription to your local pharmacy.</p>
+</div>
+</div>
+</div>
+<!-- Empty State Logic (Hidden by default) -->
+<div class="hidden flex-col items-center justify-center py-24 text-center">
+<div class="w-20 h-20 bg-surface-container rounded-full flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-4xl text-outline" data-icon="chat_bubble">chat_bubble</span>
+</div>
+<h2 class="font-headline-md text-on-surface mb-2">No messages yet</h2>
+<p class="font-body-md text-on-surface-variant max-w-xs">Start a conversation with your primary care physician to begin.</p>
+<button class="mt-8 bg-primary-container text-white px-8 py-3 rounded-full font-label-md hover:opacity-90 transition-all active:scale-95">
+        New Message
+      </button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pt-3 pb-safe h-20 bg-white dark:bg-slate-900 rounded-t-3xl shadow-[0_-2px_12px_rgba(0,0,0,0.06)]">
+<!-- Home -->
+<button class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-[#0F2D52] dark:hover:text-white transition-opacity active:scale-90 duration-200">
+<span class="material-symbols-outlined mb-1" data-icon="home">home</span>
+<span class="font-manrope text-[10px] font-medium tracking-wide">Home</span>
+</button>
+<!-- Schedule -->
+<button class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-[#0F2D52] dark:hover:text-white transition-opacity active:scale-90 duration-200">
+<span class="material-symbols-outlined mb-1" data-icon="calendar_today">calendar_today</span>
+<span class="font-manrope text-[10px] font-medium tracking-wide">Schedule</span>
+</button>
+<!-- Chat (ACTIVE) -->
+<button class="flex flex-col items-center justify-center text-[#0D9E75] dark:text-[#0D9E75] active:scale-90 duration-200">
+<span class="material-symbols-outlined mb-1" data-icon="chat_bubble" style="font-variation-settings: 'FILL' 1;">chat_bubble</span>
+<span class="font-manrope text-[10px] font-medium tracking-wide">Chat</span>
+</button>
+<!-- Records -->
+<button class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-[#0F2D52] dark:hover:text-white transition-opacity active:scale-90 duration-200">
+<span class="material-symbols-outlined mb-1" data-icon="description">description</span>
+<span class="font-manrope text-[10px] font-medium tracking-wide">Records</span>
+</button>
+<!-- Profile -->
+<button class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-[#0F2D52] dark:hover:text-white transition-opacity active:scale-90 duration-200">
+<span class="material-symbols-outlined mb-1" data-icon="person">person</span>
+<span class="font-manrope text-[10px] font-medium tracking-wide">Profile</span>
+</button>
+</nav>
+</body></html>

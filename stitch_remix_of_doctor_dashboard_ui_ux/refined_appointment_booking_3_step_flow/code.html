@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DocLink - Premium Appointment Booking</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#e3e2e6",
+                        "surface-dim": "#dad9dd",
+                        "on-tertiary": "#ffffff",
+                        "background": "#faf9fc",
+                        "primary": "#001835",
+                        "outline-variant": "#c4c6cf",
+                        "on-surface-variant": "#43474e",
+                        "inverse-surface": "#2f3033",
+                        "secondary-container": "#7ef5c6",
+                        "on-primary-container": "#7b95c0",
+                        "secondary-fixed": "#81f8c9",
+                        "surface-container": "#efedf1",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#006c4e",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#adc8f5",
+                        "primary-container": "#0f2d52",
+                        "outline": "#74777f",
+                        "on-primary-fixed-variant": "#2d476e",
+                        "secondary-fixed-dim": "#64dcae",
+                        "tertiary-container": "#472400",
+                        "surface-variant": "#e3e2e6",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#d5e3ff",
+                        "inverse-on-surface": "#f1f0f4",
+                        "on-tertiary-fixed-variant": "#663d16",
+                        "on-tertiary-container": "#bf895b",
+                        "on-secondary-fixed-variant": "#00513a",
+                        "surface-tint": "#455f87",
+                        "error": "#ba1a1a",
+                        "on-surface": "#1a1c1e",
+                        "on-tertiary-fixed": "#2e1500",
+                        "surface-container-low": "#f4f3f7",
+                        "on-primary-fixed": "#001b3b",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#ffdcc1",
+                        "surface-container-high": "#e9e7eb",
+                        "primary-fixed-dim": "#adc8f5",
+                        "surface": "#faf9fc",
+                        "on-background": "#1a1c1e",
+                        "on-secondary-fixed": "#002115",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#f6ba88",
+                        "surface-bright": "#faf9fc",
+                        "on-secondary-container": "#007152",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#291300"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1.5rem",
+                        "3xl": "2rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-padding": "32px",
+                        "unit": "4px",
+                        "gutter": "24px",
+                        "xs": "8px",
+                        "xl": "64px",
+                        "lg": "40px",
+                        "sm": "16px",
+                        "md": "24px"
+                    },
+                    "fontFamily": {
+                        "display": ["Manrope"],
+                        "caption": ["Manrope"],
+                        "body-lg": ["Manrope"],
+                        "label-caps": ["Manrope"],
+                        "body-md": ["Manrope"],
+                        "h3": ["Manrope"],
+                        "h2": ["Manrope"],
+                        "h1": ["Manrope"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+        }
+        .custom-shadow {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+        }
+        ::-webkit-scrollbar {
+            display: none;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body-md text-on-surface">
+<!-- Top Navigation Anchor (Shared Component Execution) -->
+<nav class="bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl border-b border-slate-100 dark:border-slate-800 shadow-sm docked full-width top-0 sticky z-50 flex justify-between items-center w-full px-6 py-4">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-slate-900 dark:text-slate-100 cursor-pointer" data-icon="arrow_back">arrow_back</span>
+<h1 class="font-manrope font-semibold text-lg tracking-tight text-slate-900 dark:text-slate-100">Book Appointment</h1>
+</div>
+<div class="font-manrope font-bold text-blue-900 dark:text-blue-400">DocLink</div>
+</nav>
+<main class="max-w-[1280px] mx-auto px-4 md:px-container-padding pb-32 pt-8 space-y-8">
+<!-- Step Indicator -->
+<section class="flex items-center justify-center py-6">
+<div class="flex items-center w-full max-w-md">
+<div class="flex flex-col items-center flex-1">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white ring-4 ring-primary-container/30">
+<span class="text-caption font-bold">1</span>
+</div>
+<span class="text-label-caps mt-2 text-primary">Date &amp; Time</span>
+</div>
+<div class="h-[2px] flex-1 bg-surface-container-highest mb-6"></div>
+<div class="flex flex-col items-center flex-1">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-outline">
+<span class="text-caption font-bold">2</span>
+</div>
+<span class="text-label-caps mt-2 text-outline">Details</span>
+</div>
+<div class="h-[2px] flex-1 bg-surface-container-highest mb-6"></div>
+<div class="flex flex-col items-center flex-1">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-outline">
+<span class="text-caption font-bold">3</span>
+</div>
+<span class="text-label-caps mt-2 text-outline">Payment</span>
+</div>
+</div>
+</section>
+<!-- STEP 1: DATE & TIME -->
+<div class="bg-surface-container-lowest rounded-3xl p-6 custom-shadow space-y-8">
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<h2 class="font-h2 text-h2 text-on-surface">Select Date</h2>
+<span class="text-primary font-semibold text-caption">Oct 2024</span>
+</div>
+<div class="flex gap-3 overflow-x-auto pb-2 -mx-2 px-2">
+<!-- Day Cards -->
+<button class="flex flex-col items-center justify-center min-w-[56px] py-4 rounded-2xl bg-primary text-white custom-shadow scale-105">
+<span class="text-label-caps opacity-80 uppercase">Mon</span>
+<span class="text-h3 font-bold">14</span>
+</button>
+<button class="flex flex-col items-center justify-center min-w-[56px] py-4 rounded-2xl bg-surface-container-low border border-outline-variant/30 text-on-surface-variant">
+<span class="text-label-caps opacity-80 uppercase">Tue</span>
+<span class="text-h3 font-bold">15</span>
+</button>
+<button class="flex flex-col items-center justify-center min-w-[56px] py-4 rounded-2xl bg-surface-container-low border border-outline-variant/30 text-on-surface-variant">
+<span class="text-label-caps opacity-80 uppercase">Wed</span>
+<span class="text-h3 font-bold">16</span>
+</button>
+<button class="flex flex-col items-center justify-center min-w-[56px] py-4 rounded-2xl bg-surface-container-low border border-outline-variant/30 text-on-surface-variant">
+<span class="text-label-caps opacity-80 uppercase">Thu</span>
+<span class="text-h3 font-bold">17</span>
+</button>
+<button class="flex flex-col items-center justify-center min-w-[56px] py-4 rounded-2xl bg-surface-container-low border border-outline-variant/30 text-on-surface-variant">
+<span class="text-label-caps opacity-80 uppercase">Fri</span>
+<span class="text-h3 font-bold">18</span>
+</button>
+<button class="flex flex-col items-center justify-center min-w-[56px] py-4 rounded-2xl bg-surface-container-low border border-outline-variant/30 text-on-surface-variant">
+<span class="text-label-caps opacity-80 uppercase">Sat</span>
+<span class="text-h3 font-bold">19</span>
+</button>
+<button class="flex flex-col items-center justify-center min-w-[56px] py-4 rounded-2xl bg-surface-container-low border border-outline-variant/30 text-on-surface-variant">
+<span class="text-label-caps opacity-80 uppercase">Sun</span>
+<span class="text-h3 font-bold">20</span>
+</button>
+</div>
+</div>
+<div class="space-y-4">
+<h2 class="font-h2 text-h2 text-on-surface">Available Times</h2>
+<div class="grid grid-cols-3 gap-3">
+<button class="py-3 rounded-full border border-primary text-primary font-semibold hover:bg-primary/5 transition-all text-body-md">09:00 AM</button>
+<button class="py-3 rounded-full bg-primary text-white font-semibold text-body-md custom-shadow">09:30 AM</button>
+<button class="py-3 rounded-full border border-primary text-primary font-semibold hover:bg-primary/5 transition-all text-body-md">10:00 AM</button>
+<button class="py-3 rounded-full bg-surface-container-low text-outline-variant font-medium line-through cursor-not-allowed text-body-md" disabled="">10:30 AM</button>
+<button class="py-3 rounded-full border border-primary text-primary font-semibold hover:bg-primary/5 transition-all text-body-md">11:00 AM</button>
+<button class="py-3 rounded-full border border-primary text-primary font-semibold hover:bg-primary/5 transition-all text-body-md">11:30 AM</button>
+</div>
+</div>
+<div class="space-y-4">
+<h2 class="font-h2 text-h2 text-on-surface">Appointment Type</h2>
+<div class="flex p-1 bg-surface-container-low rounded-full">
+<button class="flex-1 py-3 rounded-full bg-white shadow-sm font-semibold text-primary">In Person</button>
+<button class="flex-1 py-3 rounded-full font-medium text-on-surface-variant">Online</button>
+</div>
+</div>
+<button class="w-full bg-primary text-white py-5 rounded-2xl font-bold text-body-lg flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-95 transition-all custom-shadow">
+                Next <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+<!-- STEP 2: DETAILS -->
+<div class="bg-surface-container-lowest rounded-3xl p-6 custom-shadow space-y-8">
+<div class="space-y-4">
+<h2 class="font-h2 text-h2 text-on-surface">Reason for visit</h2>
+<textarea class="w-full rounded-2xl border-outline-variant/30 bg-surface-container-low focus:border-primary focus:ring-0 p-4 text-body-md" placeholder="Describe your symptoms or reason for visit..." rows="3"></textarea>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<h2 class="font-h2 text-h2 text-on-surface">Medical notes</h2>
+<span class="text-caption text-outline font-medium">Optional</span>
+</div>
+<textarea class="w-full rounded-2xl border-outline-variant/30 bg-surface-container-low focus:border-primary focus:ring-0 p-4 text-body-md" placeholder="Previous history or specific notes for the doctor..." rows="2"></textarea>
+</div>
+<!-- Booking Summary Card -->
+<div class="bg-primary-container/10 border border-primary-container/20 p-5 rounded-3xl space-y-4">
+<div class="flex items-center gap-4">
+<img class="w-16 h-16 rounded-2xl object-cover" data-alt="Professional portrait of a female doctor in medical attire with a friendly, confident expression and blurred clinic office background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCh-qO9e-qHtS7TRHkr_M6wVowBxsBvoVMyXechv_lgNJaDNrxboNPzMCMCkSGdJkuT7aRmEbGgNKWWJnP6fNf-m28YCfTrhNTiJ9ZKADGJR0BBV2ah1g9xVZbuxvbKi2rk43QjpRj-O95-hP1JpGiTzxucitBXSzyuKWOuamo0eemzbAtTaLZ8u1Eh6lZfLm0oCutJXxg5fN-LH5kUp_UgBMX2lhWdjT5hLvst9I4ojxK6WTaZWVxrHkkIn2wLHvJG8MZl6mLF5i8"/>
+<div>
+<h3 class="font-h3 text-primary">Dr. Dana Ashraf</h3>
+<p class="text-caption text-on-primary-container">Consultant Dermatologist</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 pt-2 border-t border-primary-container/10">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-[20px]">calendar_today</span>
+<span class="text-caption font-semibold">Oct 14, 2024</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-[20px]">schedule</span>
+<span class="text-caption font-semibold">09:30 AM</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-[20px]">location_on</span>
+<span class="text-caption font-semibold">In Person</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-[20px]">payments</span>
+<span class="text-caption font-semibold">300 EGP</span>
+</div>
+</div>
+</div>
+</div>
+<!-- STEP 3: PAYMENT -->
+<div class="bg-surface-container-lowest rounded-3xl p-6 custom-shadow space-y-8">
+<div class="flex justify-between items-center pb-2 border-b border-surface-container-highest">
+<h2 class="font-h2 text-h2 text-on-surface">Payment Method</h2>
+<div class="text-right">
+<p class="text-label-caps text-outline uppercase">Total Fee</p>
+<p class="font-h2 text-primary">300 EGP</p>
+</div>
+</div>
+<div class="space-y-3">
+<button class="w-full flex items-center justify-between p-4 rounded-2xl border-2 border-primary bg-primary/5 transition-all">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-white flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-primary">credit_card</span>
+</div>
+<div class="text-left">
+<p class="font-semibold text-primary">Credit/Debit card</p>
+<p class="text-caption text-on-surface-variant">Pay securely with Visa/Mastercard</p>
+</div>
+</div>
+<div class="w-6 h-6 rounded-full border-2 border-primary flex items-center justify-center">
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+</div>
+</button>
+<button class="w-full flex items-center justify-between p-4 rounded-2xl border-2 border-transparent bg-surface-container-low hover:border-outline-variant/30 transition-all">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-white flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-secondary">qr_code_2</span>
+</div>
+<div class="text-left">
+<p class="font-semibold text-on-surface">Fawry code</p>
+<p class="text-caption text-on-surface-variant">Get a code and pay at any kiosk</p>
+</div>
+</div>
+<div class="w-6 h-6 rounded-full border-2 border-outline-variant"></div>
+</button>
+<button class="w-full flex items-center justify-between p-4 rounded-2xl border-2 border-transparent bg-surface-container-low hover:border-outline-variant/30 transition-all">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-white flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-tertiary-container">payments</span>
+</div>
+<div class="text-left">
+<p class="font-semibold text-on-surface">Cash at clinic</p>
+<p class="text-caption text-on-surface-variant">Pay during your visit</p>
+</div>
+</div>
+<div class="w-6 h-6 rounded-full border-2 border-outline-variant"></div>
+</button>
+</div>
+<button class="w-full bg-secondary text-white py-5 rounded-2xl font-bold text-body-lg flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-95 transition-all custom-shadow">
+                Confirm Booking — 300 EGP
+            </button>
+</div>
+</main>
+<!-- Bottom Navigation Shell (Shared Component Execution) -->
+<div class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pt-3 pb-8 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl border-t border-slate-100 dark:border-slate-800 shadow-[0_-4px_20px_rgba(0,0,0,0.04)] z-50 rounded-t-3xl">
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-4 py-2 hover:text-blue-700 dark:hover:text-blue-200 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-manrope text-[10px] font-medium uppercase tracking-wider mt-1">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-blue-50 dark:bg-blue-900/30 text-blue-900 dark:text-blue-300 rounded-2xl px-4 py-2 transition-all cursor-pointer">
+<span class="material-symbols-outlined" data-icon="calendar_today" style="font-variation-settings: 'FILL' 1;">calendar_today</span>
+<span class="font-manrope text-[10px] font-medium uppercase tracking-wider mt-1">Booking</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-4 py-2 hover:text-blue-700 dark:hover:text-blue-200 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="Assignment">assignment</span>
+<span class="font-manrope text-[10px] font-medium uppercase tracking-wider mt-1">Records</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-4 py-2 hover:text-blue-700 dark:hover:text-blue-200 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-manrope text-[10px] font-medium uppercase tracking-wider mt-1">Profile</span>
+</div>
+</div>
+</body></html>

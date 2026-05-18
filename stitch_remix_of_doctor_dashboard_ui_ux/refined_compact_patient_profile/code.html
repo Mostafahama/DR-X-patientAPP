@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Patient Profile - DocLink Premium</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "background": "#FDFDFF",
+                    "surface": "#ffffff",
+                    "primary": "#0F2D52",
+                    "secondary": "#0D9E75",
+                    "accent": "#0D9E75",
+                    "on-surface": "#1E293B",
+                    "outline": "#E2E8F0",
+                    "surface-variant": "rgba(255, 255, 255, 0.7)"
+            },
+            "borderRadius": {
+                    "2xl": "1rem",
+                    "3xl": "1.5rem",
+                    "4xl": "2rem"
+            },
+            "fontFamily": {
+                    "sans": ["Manrope", "sans-serif"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            font-size: 24px;
+        }
+        .fill-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+        body {
+            background-color: #FDFDFF;
+            font-family: 'Manrope', sans-serif;
+            letter-spacing: -0.01em;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.04);
+        }
+        .soft-shadow {
+            box-shadow: 0 4px 20px -2px rgba(15, 45, 82, 0.03);
+        }
+        .premium-gradient {
+            background: linear-gradient(135deg, #0F2D52 0%, #1A4276 100%);
+        }
+        .teal-gradient {
+            background: linear-gradient(135deg, #0D9E75 0%, #12C091 100%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface antialiased">
+<!-- Header -->
+<nav class="sticky top-0 z-50 bg-white/70 backdrop-blur-md border-b border-slate-100/50 px-6 py-4 flex justify-between items-center">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-xl bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[20px] fill-icon" data-icon="clinical_notes">clinical_notes</span>
+</div>
+<span class="font-bold text-lg tracking-tight text-primary">DocLink</span>
+</div>
+<div class="flex items-center gap-5">
+<button class="relative">
+<span class="material-symbols-outlined text-slate-500 hover:text-primary transition-colors" data-icon="notifications">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-secondary rounded-full border-2 border-white"></span>
+</button>
+<div class="w-10 h-10 rounded-full border border-slate-100 p-0.5">
+<img alt="Doctor" class="w-full h-full rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZ_zIKi3jnRlp_uYHhoEZcPaEnTyK6Hj3By5ABs4oBskqbrrZx0ZBKFZKZOv1cG6Em4dqwcihnZOplaLkw508pv8yP7YY4yRZ_js7iYsSi1KMeles6Pp2Mke0RwZuf9uiLwjTxrQTAHHnYVAylV1V5_wFPu2fyEWN0bhOGrUt4114OUVh28j-XxV3ZW3vGt2xMlxPPQnpJ_kDHr_7JJaIWDjzgSdGGiO426fkDZYDMhKOOdqdNqenkWhLSu0TsaG1xW85M4s-XahM"/>
+</div>
+</div>
+</nav>
+<main class="max-w-[1200px] mx-auto px-6 pt-8 pb-32">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Profile Identity Section -->
+<div class="lg:col-span-4 space-y-6">
+<div class="relative bg-white p-6 rounded-[2rem] soft-shadow border border-slate-50 flex flex-col items-center">
+<div class="relative mb-4">
+<div class="w-24 h-24 rounded-full p-1 bg-gradient-to-tr from-secondary to-primary/20">
+<img alt="Ahmed Hassan" class="w-full h-full rounded-full object-cover border-4 border-white shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAR4ryQ2IBpCD_Af94_P_s0L2A0r5aXE1uy2R5MT69BX7ef5no6-Ke3BpdLSX6PG_giFbfOYtdC7CEG9bbQY66IzJwNCuIPTGwtvM5ovLQ_GSTIEXS6m1Lg0gsxToLejUBEtitQSk-shfJP8WejwNvI7O4O-7_1a_9zrqNLZsou_aVsXyeEZ-y2aX6J85jYT7PKvfhaQLb497aGbo5iKkuT3m0Xk3rLchoBPyGGyUBagiqclRJYfSl3Ccuu40yyE6RcKYcDoHoJqDY"/>
+</div>
+<div class="absolute bottom-0 right-0 w-7 h-7 bg-secondary rounded-full border-4 border-white flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined text-white text-[12px] fill-icon" data-icon="verified">verified</span>
+</div>
+</div>
+<h1 class="text-xl font-extrabold text-primary mb-1">Ahmed Hassan</h1>
+<p class="text-slate-400 font-medium text-xs mb-6">+971 50 123 4567</p>
+<button class="w-full bg-slate-50 text-primary font-bold py-3 px-6 rounded-2xl hover:bg-slate-100 transition-all flex items-center justify-center gap-2 text-xs uppercase tracking-wider border border-slate-100">
+<span class="material-symbols-outlined text-[16px]" data-icon="edit">edit</span>
+                    Edit Profile
+                </button>
+</div>
+<!-- Integrated Emergency Contact -->
+<div class="premium-gradient p-6 rounded-[2rem] text-white shadow-lg shadow-primary/10">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-10 h-10 rounded-xl bg-white/10 backdrop-blur-md flex items-center justify-center text-white shrink-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="emergency_share">emergency_share</span>
+</div>
+<div>
+<p class="text-white/60 text-[10px] font-black uppercase tracking-widest">Emergency Contact</p>
+<h4 class="font-bold">Hana Hassan</h4>
+</div>
+</div>
+<div class="flex items-center justify-between gap-4">
+<p class="text-white/40 text-xs font-medium">Wife • +971 50 987</p>
+<button class="bg-white text-primary text-xs font-bold px-4 py-2 rounded-lg hover:bg-slate-50 transition-colors">
+                        Call Now
+                    </button>
+</div>
+</div>
+</div>
+<!-- Main Content Area -->
+<div class="lg:col-span-8 space-y-8">
+<!-- Health Profile - More Compact Row -->
+<section>
+<div class="flex items-center justify-between mb-4 px-2">
+<h2 class="text-xl font-extrabold text-primary tracking-tight">Health Profile</h2>
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Updated 2d ago</span>
+</div>
+<div class="grid grid-cols-4 gap-3">
+<div class="bg-white p-4 rounded-2xl border border-slate-50 soft-shadow flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-red-500 fill-icon text-[18px] mb-1" data-icon="bloodtype">bloodtype</span>
+<p class="text-[9px] font-black text-slate-400 uppercase tracking-tighter mb-0.5">Blood</p>
+<p class="text-lg font-extrabold text-primary">A+</p>
+</div>
+<div class="bg-white p-4 rounded-2xl border border-slate-50 soft-shadow flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-blue-500 fill-icon text-[18px] mb-1" data-icon="calendar_month">calendar_month</span>
+<p class="text-[9px] font-black text-slate-400 uppercase tracking-tighter mb-0.5">Born</p>
+<p class="text-lg font-extrabold text-primary">1985</p>
+</div>
+<div class="bg-white p-4 rounded-2xl border border-slate-50 soft-shadow flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-secondary fill-icon text-[18px] mb-1" data-icon="monitor_weight">monitor_weight</span>
+<p class="text-[9px] font-black text-slate-400 uppercase tracking-tighter mb-0.5">Age</p>
+<p class="text-lg font-extrabold text-primary">39</p>
+</div>
+<div class="bg-white p-4 rounded-2xl border border-slate-50 soft-shadow flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-purple-500 fill-icon text-[18px] mb-1" data-icon="male">male</span>
+<p class="text-[9px] font-black text-slate-400 uppercase tracking-tighter mb-0.5">Gender</p>
+<p class="text-lg font-extrabold text-primary">Male</p>
+</div>
+</div>
+</section>
+<!-- Status Sections - Streamlined -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Vitals Card -->
+<div class="bg-white p-6 rounded-[2rem] soft-shadow border border-slate-50 relative overflow-hidden flex flex-col justify-between h-44">
+<span class="material-symbols-outlined text-slate-50/50 text-[100px] absolute -top-4 -right-4 pointer-events-none" data-icon="ecg_heart">ecg_heart</span>
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-2">
+<p class="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest">Live Vitals</p>
+<span class="text-secondary font-bold text-[10px] bg-secondary/10 px-2 py-0.5 rounded-full">Normal</span>
+</div>
+<h3 class="text-3xl font-black text-primary">120/80</h3>
+</div>
+<div class="relative z-10">
+<div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden mb-2">
+<div class="teal-gradient h-full rounded-full" style="width: 94%"></div>
+</div>
+<button class="flex items-center gap-1 text-primary font-bold text-[11px] group/btn">
+                            Detailed Analytics
+                            <span class="material-symbols-outlined text-[14px] group-hover/btn:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Last Checkup Card -->
+<div class="teal-gradient p-6 rounded-[2rem] text-white flex flex-col justify-between h-44 relative overflow-hidden">
+<span class="material-symbols-outlined absolute -right-4 -bottom-4 text-[120px] opacity-10" data-icon="clinical_notes">clinical_notes</span>
+<div class="relative z-10">
+<p class="text-[10px] font-extrabold text-white/60 uppercase tracking-widest mb-1">Latest Report</p>
+<h3 class="text-2xl font-black mb-1">15 Oct 2023</h3>
+<p class="text-white/80 font-medium text-xs">Routine Cardiac Screening</p>
+</div>
+<div class="relative z-10 flex items-center gap-2 bg-white/10 backdrop-blur-md rounded-xl p-2.5 border border-white/20">
+<div class="w-8 h-8 rounded-full bg-white flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary fill-icon text-[18px]" data-icon="task_alt">task_alt</span>
+</div>
+<div>
+<p class="text-[9px] font-black uppercase tracking-wider text-white/70">Score</p>
+<p class="font-bold text-sm leading-none">Excellent</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Care Team & Conditions -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Care Team -->
+<div class="md:col-span-7 space-y-4">
+<div class="flex justify-between items-center px-2">
+<h3 class="text-lg font-extrabold text-primary">Care Team</h3>
+<button class="text-secondary font-bold text-[10px] uppercase tracking-wider">Manage</button>
+</div>
+<div class="grid grid-cols-1 gap-3">
+<div class="flex items-center justify-between p-3 bg-white rounded-2xl soft-shadow border border-slate-50 group transition-all">
+<div class="flex items-center gap-3">
+<img alt="Dr. Sarah" class="w-10 h-10 rounded-full object-cover shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgvtbXSQzvJ7KjHh2CMurmcNuI8UTs_sX3WDkXf4Ndl33XSCPjtp3yQ3kkJ5doMOJ4HaK8EzOR7BgZq-w8sh0EKJ660sRbjPouP75Ione_sXmsJgkIG0jsvbsmhFzE-bijE3ntYFQqJujUeVga1a9zHnGnQ_h8nIvIX25nursqNZK34jpU-rYt56hslHEey20Wp4SLAJC1N4HUUrb1V6wXQ-svuqQeKpKdfcg8EdW7w9Vb3iSZ6pi4mESsDV_P3JxpgaKiISukBiY"/>
+<div>
+<p class="font-bold text-sm text-primary">Dr. Sarah Jensen</p>
+<p class="text-[10px] font-semibold text-slate-400">Cardiologist</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-colors text-[20px]" data-icon="chat">chat</span>
+</div>
+<div class="flex items-center justify-between p-3 bg-white rounded-2xl soft-shadow border border-slate-50 group transition-all">
+<div class="flex items-center gap-3">
+<img alt="Dr. Michael" class="w-10 h-10 rounded-full object-cover shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5yfYocg739sglUZpvfXye7ClQxgxnu0E8d21Z8yxsvUYqraG9Dd3t7qY68gP4jM0_zF76VbWVIVm5cBqYdwGRQgcQtY1IL7mPT-xJtE87v2lZ9PxCxVwAgPCc_ZwjF5_fn0UuhttM8zUTYdEgN9w-dnyqy_r3ccvEn27Rl8L9Vh-HFjATczK_Cd0myGw5sMCcOxJKQ9m2bKvehMHUILiR4gPGCz-dr5naTK_WKt-fx_pfYcY6iH8oE8oje1S1v6JjFJNTpo2a9fU"/>
+<div>
+<p class="font-bold text-sm text-primary">Dr. Michael Chen</p>
+<p class="text-[10px] font-semibold text-slate-400">GP • Family Medicine</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-colors text-[20px]" data-icon="chat">chat</span>
+</div>
+</div>
+</div>
+<!-- Conditions -->
+<div class="md:col-span-5 space-y-4">
+<h3 class="text-lg font-extrabold text-primary px-2">Conditions</h3>
+<div class="space-y-2">
+<div class="flex items-center gap-3 bg-red-50/50 p-3 rounded-xl border border-red-100/50">
+<span class="w-1.5 h-1.5 rounded-full bg-red-400"></span>
+<span class="font-bold text-xs text-slate-700">Hypertension</span>
+</div>
+<div class="flex items-center gap-3 bg-amber-50/50 p-3 rounded-xl border border-amber-100/50">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+<span class="font-bold text-xs text-slate-700">Type 2 Diabetes</span>
+</div>
+<button class="w-full flex items-center justify-center gap-2 p-3 rounded-xl border-2 border-dashed border-slate-200 text-slate-400 font-bold text-xs hover:border-primary/20 hover:text-primary transition-all">
+<span class="material-symbols-outlined text-[16px]" data-icon="add">add</span>
+                            Add New
+                        </button>
+</div>
+</div>
+</div>
+<!-- Account Settings - Moved to bottom -->
+<div class="glass-card p-4 rounded-[2rem] space-y-1 mt-12">
+<p class="text-[10px] font-extrabold text-slate-400 uppercase tracking-[0.2em] mb-4 px-2">Account Settings</p>
+<div class="grid grid-cols-1 gap-1">
+<a class="flex items-center justify-between p-3 hover:bg-slate-50/80 rounded-xl transition-all group" href="#">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-slate-50 flex items-center justify-center group-hover:bg-white group-hover:shadow-sm transition-all">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary text-[18px]" data-icon="language">language</span>
+</div>
+<span class="font-bold text-sm text-slate-700">Language</span>
+</div>
+<div class="flex items-center gap-1 text-slate-400">
+<span class="text-xs">English</span>
+<span class="material-symbols-outlined text-slate-300 text-[18px]" data-icon="chevron_right">chevron_right</span>
+</div>
+</a>
+<a class="flex items-center justify-between p-3 hover:bg-slate-50/80 rounded-xl transition-all group" href="#">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-slate-50 flex items-center justify-center group-hover:bg-white group-hover:shadow-sm transition-all">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary text-[18px]" data-icon="security">security</span>
+</div>
+<span class="font-bold text-sm text-slate-700">Privacy &amp; Security</span>
+</div>
+<span class="material-symbols-outlined text-slate-300 text-[18px]" data-icon="chevron_right">chevron_right</span>
+</a>
+<button class="w-full flex items-center gap-3 p-3 text-red-500/80 hover:text-red-600 hover:bg-red-50/30 rounded-xl transition-all">
+<div class="w-8 h-8 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]" data-icon="logout">logout</span>
+</div>
+<span class="font-bold text-sm">Log Out</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Nav -->
+<nav class="fixed bottom-0 left-0 w-full bg-white/80 backdrop-blur-2xl border-t border-slate-100 px-6 pt-3 pb-8 z-50 flex justify-around">
+<a class="flex flex-col items-center gap-1.5 text-slate-300 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="home">home</span>
+<span class="text-[9px] font-black uppercase tracking-tighter">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1.5 text-slate-300 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="calendar_today">calendar_today</span>
+<span class="text-[9px] font-black uppercase tracking-tighter">Events</span>
+</a>
+<a class="flex flex-col items-center gap-1.5 text-slate-300 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="chat_bubble">chat_bubble</span>
+<span class="text-[9px] font-black uppercase tracking-tighter">Chat</span>
+</a>
+<a class="flex flex-col items-center gap-1.5 text-primary" href="#">
+<div class="relative">
+<span class="material-symbols-outlined fill-icon text-[22px]" data-icon="person">person</span>
+<div class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-1 h-1 bg-primary rounded-full"></div>
+</div>
+<span class="text-[9px] font-black uppercase tracking-tighter">Profile</span>
+</a>
+</nav>
+</body></html>
